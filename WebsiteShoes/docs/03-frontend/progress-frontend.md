@@ -5,7 +5,7 @@ Cập nhật sau mỗi buổi làm hoặc lần bàn giao. Điền tên/ngày kh
 ## Tiến độ 5 thành viên
 | TV | Phạm vi sở hữu | Prompt | Người nhận | Nhánh/PR | Trạng thái | Tiến độ | Hoàn thành/blocker |
 |---|---|---|---|---|---|---:|---|
-| TV1 | Shared layouts/components, tokens, home/about/contact, integration | phase-01-setup | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Chốt theme/component |
+| TV1 | Shared layouts/components, tokens, home/about/contact, integration | phase-01-setup | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Blocker: ui-reference.zip có view rỗng; cần UI mẫu thật |
 | TV2 | Catalog listing giày/phụ kiện và filters | phase-02-storefront | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Product/list contract |
 | TV3 | Product detail, size chart, public reviews, chatbot | phase-02/06 | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Product/chat response contract |
 | TV4 | Customer account/cart/checkout/orders; Admin orders/reviews | phase-03/04 | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Auth/cart/order contract |
@@ -16,7 +16,7 @@ Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn 
 ## Trạng thái theo phase
 | Phase | TV phụ trách | Trạng thái | Tiến độ | Handoff/blocker |
 |---|---|---|---:|---|
-| 01 Setup | TV1 | Chưa bắt đầu | 0% | Chưa có |
+| 01 Setup | TV1 | Chưa bắt đầu | 0% | Blocker: UI reference chưa có nội dung thật |
 | 02 Storefront | TV2, TV3 | Chưa bắt đầu | 0% | Chưa có |
 | 03 Cart/Checkout/Account | TV4 | Chưa bắt đầu | 0% | Chưa có |
 | 04 Orders/Reviews | TV4 | Chưa bắt đầu | 0% | Chưa có |

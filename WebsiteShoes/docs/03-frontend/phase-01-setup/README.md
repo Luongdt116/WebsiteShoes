@@ -4,7 +4,7 @@
 Chốt layout storefront/admin, design tokens, header/footer, component dùng chung, form states, điểm nạp script và route handoff để các trang sau không tạo hệ thống riêng.
 
 ## Trạng thái dự án
-Nhánh WebsiteShoes mới có Laravel 12 skeleton, Blade welcome view, Vite và Tailwind CSS v4. Mã nguồn UI tham khảo được lưu tại ui-reference.zip; dùng Blade/CSS/JS bên trong làm baseline. ZIP không có file ảnh, nên asset hình ảnh cần được bổ sung hoặc ghi rõ là blocker trước khi chốt độ giống tuyệt đối. Không thay Tailwind bằng Bootstrap chỉ vì prompt mẫu FurnitureShop dùng Bootstrap.
+Nhánh WebsiteShoes mới có Laravel 12 skeleton, Blade welcome view, Vite và Tailwind CSS v4. ui-reference.zip hiện không dùng được làm baseline: 84 Blade view rỗng (0 byte), CSS/JS chỉ là file khởi tạo, không có ảnh. Cần bổ sung screenshot/Figma export hoặc ZIP source thật trước khi xác nhận độ giống giao diện. Không thay Tailwind bằng Bootstrap chỉ vì prompt mẫu FurnitureShop dùng Bootstrap.
 
 ## File mục tiêu
 - Layouts và components tại resources/views/layouts, resources/views/components.
@@ -20,10 +20,10 @@ TV1 sở hữu layout, tokens, component, entry point và điều phối tích h
 - Tiến độ: 0%
 - Hoàn tất / file chính: Chưa có
 - Quyết định UI/data: Theo prompt phase và FE_REFERENCE_AND_WORKFLOW.md
-- Blocker/route-data còn thiếu: Chưa rà soát
+- Blocker/route-data còn thiếu: UI mẫu chưa có nội dung thật; cần screenshot/Figma hoặc ZIP source đầy đủ
 - Bằng chứng đối chiếu mẫu: Chưa có
-- Bước tiếp theo / TV nhận handoff: Chưa phân công
+- Bước tiếp theo / TV nhận handoff: Bổ sung UI reference trước khi TV1 chốt visual
 ## Tài liệu UI tham khảo
-- Archive nội bộ: ui-reference.zip (view Blade, CSS và JavaScript để đối chiếu cấu trúc/hành vi).
-- Đầu vào ảnh: archive hiện không chứa ảnh; thêm screenshot/asset tại phase này nếu cần đối chiếu chính xác hình ảnh.
+- Archive nội bộ: ui-reference.zip (hiện thiếu nội dung giao diện; không dùng để chốt visual).
+- Đầu vào còn thiếu: screenshot hoặc source UI có nội dung, kèm viewport/trạng thái và mapping tới từng màn hình.
 - Quy tắc dùng mẫu và hiệu năng: ../FE_REFERENCE_AND_WORKFLOW.md.
