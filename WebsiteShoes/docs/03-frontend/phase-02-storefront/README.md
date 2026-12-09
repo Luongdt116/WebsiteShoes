@@ -10,3 +10,12 @@ Danh sách giày và phụ kiện, bộ lọc/tìm kiếm, chi tiết sản ph�
 
 ## Hợp đồng
 Dùng route/data proposal trong phase-01-setup/ROUTE_DATA_CONTRACT.md. Server trả dữ liệu/filter/pagination; Blade chỉ render. Không hard-code giá, stock, review hoặc chính sách.
+
+## Snapshot bàn giao phase
+- Trạng thái: Chưa bắt đầu
+- Tiến độ: 0%
+- Hoàn tất / file chính: Chưa có
+- Quyết định UI/data: Theo prompt phase và FE_REFERENCE_AND_WORKFLOW.md
+- Blocker/route-data còn thiếu: Chưa rà soát
+- Bằng chứng đối chiếu mẫu: Chưa có
+- Bước tiếp theo / TV nhận handoff: Chưa phân công

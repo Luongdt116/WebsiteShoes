@@ -2,7 +2,7 @@
 
 Frontend chia theo phase và có 5 prompt với phạm vi/file ownership riêng. Dự án dùng Laravel 12, Blade, Vite và Tailwind CSS v4; route trong ZIP tham khảo chưa có trong dự án đích.
 
-Cập nhật người nhận, nhánh, trạng thái, % và blocker tại [progress-frontend.md](progress-frontend.md). Route/data proposal ở [phase-01-setup/ROUTE_DATA_CONTRACT.md](phase-01-setup/ROUTE_DATA_CONTRACT.md).
+Chuẩn giao diện/performance và quy trình handoff: [FE_REFERENCE_AND_WORKFLOW.md](FE_REFERENCE_AND_WORKFLOW.md). Cập nhật phase, người nhận, trạng thái, % và blocker tại [progress-frontend.md](progress-frontend.md). Route/data proposal ở [phase-01-setup/ROUTE_DATA_CONTRACT.md](phase-01-setup/ROUTE_DATA_CONTRACT.md).
 
 | Thành viên | Phạm vi chính | Prompt |
 |---|---|---|

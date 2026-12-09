@@ -13,6 +13,18 @@ Cập nhật sau mỗi buổi làm hoặc lần bàn giao. Điền tên/ngày kh
 
 Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn tất.
 
+## Trạng thái theo phase
+| Phase | TV phụ trách | Trạng thái | Tiến độ | Handoff/blocker |
+|---|---|---|---:|---|
+| 01 Setup | TV1 | Chưa bắt đầu | 0% | Chưa có |
+| 02 Storefront | TV2, TV3 | Chưa bắt đầu | 0% | Chưa có |
+| 03 Cart/Checkout/Account | TV4 | Chưa bắt đầu | 0% | Chưa có |
+| 04 Orders/Reviews | TV4 | Chưa bắt đầu | 0% | Chưa có |
+| 05 Admin | TV5 | Chưa bắt đầu | 0% | Chưa có |
+| 06 Chatbot | TV3 | Chưa bắt đầu | 0% | Chưa có |
+| 07 Acceptance | Cả nhóm | Chưa bắt đầu | 0% | Chưa có |
+
+Đóng phase: cập nhật bảng này, nhật ký bên dưới và mục “Snapshot bàn giao phase” trong README tương ứng. Dùng snapshot để tiếp tục lần sau, không tóm lược lại lịch sử chat.
 ## Mốc tích hợp
 | Mốc | Điều kiện hoàn thành | Trạng thái |
 |---|---|---|
