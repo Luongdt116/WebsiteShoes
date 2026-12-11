@@ -1,29 +1,23 @@
 # Frontend phase 01 — Setup và giao diện dùng chung
 
 ## Mục tiêu
-Chốt layout storefront/admin, design tokens, header/footer, component dùng chung, form states, điểm nạp script và route handoff để các trang sau không tạo hệ thống riêng.
+Chốt layout storefront/admin/admin-guest, design tokens, header/footer, component dùng chung, form states, điểm nạp script và route handoff cho TV2–TV5.
 
-## Trạng thái dự án
-Nhánh WebsiteShoes mới có Laravel 12 skeleton, Blade welcome view, Vite và Tailwind CSS v4. ui-reference.zip hiện không dùng được làm baseline: 84 Blade view rỗng (0 byte), CSS/JS chỉ là file khởi tạo, không có ảnh. Cần bổ sung screenshot/Figma export hoặc ZIP source thật trước khi xác nhận độ giống giao diện. Không thay Tailwind bằng Bootstrap chỉ vì prompt mẫu FurnitureShop dùng Bootstrap.
-
-## File mục tiêu
-- Layouts và components tại resources/views/layouts, resources/views/components.
-- CSS entry hiện tại: resources/css/app.css.
-- JS entry hiện tại: resources/js/app.js.
-- Route/data proposal: ROUTE_DATA_CONTRACT.md.
+## File bàn giao
+- **Layouts & Partials:** `resources/views/layouts/{app,admin,admin-guest}.blade.php`, `resources/views/partials/{_header,_footer,_flash-messages,_size-guide-modal}.blade.php`.
+- **Shared Components:** `resources/views/components/{product-card,price-box,rating-stars,badge,modal,pagination}.blade.php`.
+- **Pages:** `resources/views/home/index.blade.php`, `resources/views/home/partials/{_banner,_featured-categories}.blade.php`, `resources/views/pages/{about,contact}.blade.php`.
+- **Assets:** `resources/css/app.css`, `resources/js/app.js`, bộ ảnh nền tảng tại `public/images/`.
+- **Docs:** `docs/03-frontend/component-guide.md`, `docs/03-frontend/phase-01-setup/ROUTE_DATA_CONTRACT.md`, `docs/03-frontend/progress-frontend.md`.
 
 ## Phụ trách
-TV1 sở hữu layout, tokens, component, entry point và điều phối tích hợp. Mỗi thành viên chỉ thêm module/script riêng rồi gửi yêu cầu TV1 ghép vào điểm dùng chung.
+TV1 sở hữu layout, tokens, component, entry point và điều phối tích hợp. Các TV2–TV5 nạp CSS/JS riêng qua `@push('styles')` / `@push('scripts')`.
 
 ## Snapshot bàn giao phase
-- Trạng thái: Chưa bắt đầu
-- Tiến độ: 0%
-- Hoàn tất / file chính: Chưa có
-- Quyết định UI/data: Theo prompt phase và FE_REFERENCE_AND_WORKFLOW.md
-- Blocker/route-data còn thiếu: UI mẫu chưa có nội dung thật; cần screenshot/Figma hoặc ZIP source đầy đủ
-- Bằng chứng đối chiếu mẫu: Chưa có
-- Bước tiếp theo / TV nhận handoff: Bổ sung UI reference trước khi TV1 chốt visual
-## Tài liệu UI tham khảo
-- Archive nội bộ: ui-reference.zip (hiện thiếu nội dung giao diện; không dùng để chốt visual).
-- Đầu vào còn thiếu: screenshot hoặc source UI có nội dung, kèm viewport/trạng thái và mapping tới từng màn hình.
-- Quy tắc dùng mẫu và hiệu năng: ../FE_REFERENCE_AND_WORKFLOW.md.
+- **Trạng thái:** Hoàn tất bàn giao FE nền tảng (chờ backend khớp route & data)
+- **Tiến độ:** 90% (còn 10% đối chiếu screenshot baseline vào `ui-reference/` nếu giảng viên yêu cầu)
+- **Hoàn tất / file chính:** Đã hoàn thiện toàn bộ layouts (`app`, `admin`, `admin-guest`), partials, 6 shared components, trang `home`/`about`/`contact`, `app.css`/`app.js` theo Vite + Tailwind v4 và `component-guide.md`.
+- **Quyết định UI/data:** Dùng `Be Vietnam Pro`, màu chủ đạo `#ff523b`, fallback an toàn qua `Route::has(...) ? route(...) : url(...)` để không lỗi khi backend chưa khai báo route. Đặt sẵn `@includeIf('chatbot.partials._widget')` ở trang chủ cho TV3.
+- **Blocker/route-data còn thiếu:** Chờ backend đăng ký các route trong `ROUTE_DATA_CONTRACT.md` và truyền `$bestSellerProducts`, `$newestProducts`, `$featuredCategories`, `$cartCount` cho trang chủ/header.
+- **Bằng chứng đối chiếu mẫu:** Đã đồng bộ từ giao diện Hucestore hoàn chỉnh (header, hero banner, danh mục, thẻ sản phẩm, trang giới thiệu/liên hệ, khung admin).
+- **Bước tiếp theo / TV nhận handoff:** TV2 nhận handoff `layouts.app` + `<x-product-card>` + `<x-pagination>` cho Phase 02; TV3 nhận điểm chờ `@includeIf` cho Chatbot; TV4 & TV5 nhận `layouts.app`, `layouts.admin`, `layouts.admin-guest`.

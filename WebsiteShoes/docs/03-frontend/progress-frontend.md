@@ -5,30 +5,31 @@ Cập nhật sau mỗi buổi làm hoặc lần bàn giao. Điền tên/ngày kh
 ## Tiến độ 5 thành viên
 | TV | Phạm vi sở hữu | Prompt | Người nhận | Nhánh/PR | Trạng thái | Tiến độ | Hoàn thành/blocker |
 |---|---|---|---|---|---|---:|---|
-| TV1 | Shared layouts/components, tokens, home/about/contact, integration | phase-01-setup | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Blocker: ui-reference.zip có view rỗng; cần UI mẫu thật |
-| TV2 | Catalog listing giày/phụ kiện và filters | phase-02-storefront | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Product/list contract |
-| TV3 | Product detail, size chart, public reviews, chatbot | phase-02/06 | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Product/chat response contract |
-| TV4 | Customer account/cart/checkout/orders; Admin orders/reviews | phase-03/04 | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Auth/cart/order contract |
-| TV5 | Admin dashboard/catalog/inventory/size charts/users | phase-05-admin | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Admin data/actions |
+| TV1 | Shared layouts/components, tokens, home/about/contact, integration | phase-01-setup | TV1 | — | Chờ review | 90% | Đã xong layouts, 6 shared components, home/about/contact, tokens & docs; chờ backend chốt route/data |
+| TV2 | Catalog listing giày/phụ kiện và filters | phase-02-storefront | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận handoff `layouts.app`, `<x-product-card>`, `<x-pagination>` từ TV1 |
+| TV3 | Product detail, size chart, public reviews, chatbot | phase-02/06 | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận điểm chờ `@includeIf('chatbot.partials._widget')` và `#sizeGuideModal` từ TV1 |
+| TV4 | Customer account/cart/checkout/orders; Admin orders/reviews | phase-03/04 | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận handoff `layouts.app`, `layouts.admin`, `layouts.admin-guest`, `<x-badge>`, `<x-modal>` |
+| TV5 | Admin dashboard/catalog/inventory/size charts/users | phase-05-admin | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận handoff `layouts.admin`, helper JS `openM/closeM/toast/money` và `<x-badge>` |
 
 Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn tất.
 
 ## Trạng thái theo phase
 | Phase | TV phụ trách | Trạng thái | Tiến độ | Handoff/blocker |
 |---|---|---|---:|---|
-| 01 Setup | TV1 | Chưa bắt đầu | 0% | Blocker: UI reference chưa có nội dung thật |
-| 02 Storefront | TV2, TV3 | Chưa bắt đầu | 0% | Chưa có |
-| 03 Cart/Checkout/Account | TV4 | Chưa bắt đầu | 0% | Chưa có |
-| 04 Orders/Reviews | TV4 | Chưa bắt đầu | 0% | Chưa có |
-| 05 Admin | TV5 | Chưa bắt đầu | 0% | Chưa có |
-| 06 Chatbot | TV3 | Chưa bắt đầu | 0% | Chưa có |
+| 01 Setup | TV1 | Chờ review | 90% | Đã bàn giao code nền tảng & `component-guide.md`; chờ backend đăng ký route/data và ảnh mẫu đối chiếu |
+| 02 Storefront | TV2, TV3 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff nền tảng từ Phase 01 |
+| 03 Cart/Checkout/Account | TV4 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff nền tảng từ Phase 01 |
+| 04 Orders/Reviews | TV4 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff nền tảng từ Phase 01 |
+| 05 Admin | TV5 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff `layouts.admin` từ Phase 01 |
+| 06 Chatbot | TV3 | Chưa bắt đầu | 0% | Đã đặt sẵn `@includeIf` ở trang chủ |
 | 07 Acceptance | Cả nhóm | Chưa bắt đầu | 0% | Chưa có |
 
 Đóng phase: cập nhật bảng này, nhật ký bên dưới và mục “Snapshot bàn giao phase” trong README tương ứng. Dùng snapshot để tiếp tục lần sau, không tóm lược lại lịch sử chat.
+
 ## Mốc tích hợp
 | Mốc | Điều kiện hoàn thành | Trạng thái |
 |---|---|---|
-| FE-0 Nền tảng | TV1 chốt layout, tokens, components và quy ước file | Chưa bắt đầu |
+| FE-0 Nền tảng | TV1 chốt layout, tokens, components và quy ước file | Chờ review |
 | FE-1 Storefront | TV2 hoàn tất listings/filters; TV3 hoàn tất detail/size/reviews | Chưa bắt đầu |
 | FE-2 Khách hàng | TV4 hoàn tất auth/cart/checkout/account/customer orders | Chưa bắt đầu |
 | FE-3 Admin | TV4 order/review operations và TV5 dashboard/catalog/users dùng chung shell | Chưa bắt đầu |
@@ -45,4 +46,5 @@ Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn 
 ## Nhật ký
 | Ngày | TV | Cập nhật | Quyết định/blocker |
 |---|---|---|---|
-| Chưa ghi nhận | — | Cân lại 5 prompt thành các phạm vi UI độc lập; mọi phase đang ở 0% | Chưa phân công người |
+| — | — | Cân lại 5 prompt thành các phạm vi UI độc lập; mọi phase đang ở 0% | Chưa phân công người |
+| 11/12/2026 | TV1 | Hoàn thiện Phase 01 (90%): bàn giao layouts (`app`, `admin`, `admin-guest`), partials, 6 shared components, trang `home`/`about`/`contact`, tokens `app.css`/`app.js` và `component-guide.md` | Dùng `Route::has` fallback URL theo `ROUTE_DATA_CONTRACT.md`; chờ backend cấp route/data thật và ảnh mẫu đối chiếu |
