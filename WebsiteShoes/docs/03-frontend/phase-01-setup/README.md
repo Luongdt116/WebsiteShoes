@@ -31,3 +31,8 @@ TV1 sở hữu layout, tokens, component, entry point và điều phối tích h
 4. Contact form đang giả lập success bằng JS, chưa POST route/CSRF; cần route thật hoặc ghi blocker.
 5. Icon menu mobile cần keyboard/focus support mà không đổi hình thức.
 6. Hero image1.png khoảng 2.6 MB; tối ưu tải nhưng giữ nguyên asset/crop/ngoại hình.
+
+## Cập nhật TV2 — Catalog
+- **Đối chiếu mẫu tham khảo (`ui-user-reference.zip`):** Đã đối chiếu `resources/views/products/index.blade.php`, `resources/views/products/partials/_filter-shoes.blade.php` và `resources/views/accessories/index.blade.php`; giữ bố cục/nhịp lưới theo mẫu, không thêm search box hay section ngoài phạm vi.
+- **Chức năng đã dựng:** Listing giày và phụ kiện dùng `layouts.app`, `x-product-card` và phân trang giữ query; hỗ trợ trạng thái rỗng, lỗi validation/backend, loading và reset filter.
+- **Ghi chú:** Chưa tự sửa route registry và chưa hard-code dữ liệu sản phẩm/giá/tồn kho/rating/category.

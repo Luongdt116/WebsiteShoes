@@ -33,3 +33,34 @@ Product id/category/sku/name/description/gender/base_price/sale_price/sold_count
 
 ## Out of scope until requirements change
 Returns/refunds are not present in the WebsiteShoes schema/idea. Do not create those views or route names. Contact POST and exact filter/JSON keys also need backend confirmation.
+
+## TV2 — Catalog (Giày & Phụ kiện)
+
+### Routes dự kiến (chờ backend xác nhận/đăng ký)
+- Giày: `GET /products` (`products.index`)
+- Phụ kiện: `GET /accessories` (`accessories.index`)
+
+### Query keys (GET)
+- Dùng chung: `sort` (`default` | `price_asc` | `price_desc` | `sale`), `sale_only` (`1`), `page`
+- Riêng trang giày: `gender` (`male` | `female` | `unisex`), `size`
+- Riêng trang phụ kiện: `category`
+
+### Options & dữ liệu cần từ Controller
+- `$products`: `LengthAwarePaginator` (hoặc collection khi preview) chứa item tương thích `<x-product-card :product="$product" variant="default" />`
+- `$filters`: mảng giá trị filter hiện tại (`sort`, `gender`, `size`, `category`, `sale_only`)
+- `$sizes`: danh sách size còn hàng cho trang giày
+- `$categories`: danh sách loại phụ kiện cho trang phụ kiện
+- Tùy chọn thông báo/lỗi từ server: `$validationErrors`, `$backendError`
+
+## TV5 — Products và tồn kho (giao diện đề xuất, backend chưa xác nhận)
+
+Các route dưới đây chỉ là contract cần backend đăng ký/xác nhận. Middleware dự kiến theo admin proposal: `auth`, `not.locked`, `role:admin`; chưa có trong `routes/web.php`.
+
+| Form/trang | Method + route name / URI dự kiến | Input | Output / validation cần xác nhận |
+|---|---|---|---|
+| Danh sách + lọc | GET `admin.products.index` `/admin/products` | `q`, `category_id`, `status`, `page` | `$products` paginator (id, sku, name, category.name, thumbnail_url, base_price, sale_price, stock_quantity, status_label, status_class), `$categories`, `$statuses`; query validation và lỗi tải list |
+| Tạo sản phẩm | GET `admin.products.create`; POST `admin.products.store` | `name`, `sku`, `category_id`, `gender`, `base_price`, `sale_price`, `description`, `images[]`, `variants[*][size|sku|stock_quantity]`, `is_active` | POST trả redirect + flash/errors; xác nhận required, unique SKU, category, gender enum, giá/sale, loại/kích thước/số lượng ảnh, variants, status |
+| Sửa sản phẩm | GET `admin.products.edit` `/admin/products/{product}/edit`; PUT `admin.products.update` `/admin/products/{product}` | cùng create, `images[]` thêm ảnh; quy tắc xóa/giữ ảnh hiện tại cần xác nhận | Product + categories/options; redirect + flash/errors; xác nhận giữ ảnh, replace/append và validation |
+| Tồn kho | GET `admin.products.stock` `/admin/products/{product}/stock`; PATCH route update chưa có tên thống nhất | `stocks[{variant_id}]` số nguyên không âm | Product kèm variants (size, variant_sku, stock_quantity); redirect + flash/errors; backend xác nhận route name PATCH, quyền, giới hạn và validation. View không tự tính tổng hay nhãn tồn |
+
+Reference: `ui-admin-reference.zip`, các file `resources/views/admin/products/{index,create,edit,stock}.blade.php`, `products/partials/_form.blade.php`, `_image-uploader.blade.php`, `_variant-row.blade.php`. TV5 áp dụng cấu trúc trường và bố cục; shell/font/tokens lấy từ TV1.
