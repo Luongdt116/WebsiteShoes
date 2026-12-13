@@ -33,3 +33,21 @@ Product id/category/sku/name/description/gender/base_price/sale_price/sold_count
 
 ## Out of scope until requirements change
 Returns/refunds are not present in the WebsiteShoes schema/idea. Do not create those views or route names. Contact POST and exact filter/JSON keys also need backend confirmation.
+
+## TV2 — Catalog (Giày & Phụ kiện)
+
+### Routes dự kiến (chờ backend xác nhận/đăng ký)
+- Giày: `GET /products` (`products.index`)
+- Phụ kiện: `GET /accessories` (`accessories.index`)
+
+### Query keys (GET)
+- Dùng chung: `sort` (`default` | `price_asc` | `price_desc` | `sale`), `sale_only` (`1`), `page`
+- Riêng trang giày: `gender` (`male` | `female` | `unisex`), `size`
+- Riêng trang phụ kiện: `category`
+
+### Options & dữ liệu cần từ Controller
+- `$products`: `LengthAwarePaginator` (hoặc collection khi preview) chứa item tương thích `<x-product-card :product="$product" variant="default" />`
+- `$filters`: mảng giá trị filter hiện tại (`sort`, `gender`, `size`, `category`, `sale_only`)
+- `$sizes`: danh sách size còn hàng cho trang giày
+- `$categories`: danh sách loại phụ kiện cho trang phụ kiện
+- Tùy chọn thông báo/lỗi từ server: `$validationErrors`, `$backendError`

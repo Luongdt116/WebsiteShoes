@@ -49,3 +49,16 @@ Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn 
 | — | — | Cân lại 5 prompt thành các phạm vi UI độc lập; mọi phase đang ở 0% | Chưa phân công người |
 | 11/12/2026 | TV1 | Hoàn thiện Phase 01 (90%): bàn giao layouts (`app`, `admin`, `admin-guest`), partials, 6 shared components, trang `home`/`about`/`contact`, tokens `app.css`/`app.js` và `component-guide.md` | Dùng `Route::has` fallback URL theo `ROUTE_DATA_CONTRACT.md`; chờ backend cấp route/data thật; UI User/Admin tham chiếu đã có trong hai ZIP Phase 01 |
 | 13/12/2026 | Review FE | Đối chiếu UI User/Admin mới và chuẩn hóa đường dẫn tham chiếu trong prompt/README | User: docs/03-frontend/phase-01-setup/ui-user-reference.zip; Admin: docs/03-frontend/phase-01-setup/ui-admin-reference.zip |
+
+### TV2 — Catalog (Phase 02)
+- **Trạng thái:** Đang hoàn thiện / chờ nối dữ liệu thật từ Controller & xác nhận route.
+- **File bàn giao:**
+  - `resources/views/products/index.blade.php`
+  - `resources/views/products/partials/_filter-shoes.blade.php`
+  - `resources/views/accessories/partials/_filter-accessories.blade.php` (nếu dùng partial riêng cho phụ kiện)
+  - Cập nhật `ROUTE_DATA_CONTRACT.md`, `README` phase 02, `progress-frontend.md`
+- **Blocker:**
+  - Chưa có route `products.index` / `accessories.index` và Controller truyền `$products`, `$filters`, `$sizes`, `$categories` trong dự án đích ở giai đoạn FE song song.
+- **Handoff cho TV1 & TV3:**
+  - **TV1:** Xác nhận tên prop/variant của `x-product-card` và `x-pagination` theo `component-guide.md`, báo nếu cần bổ sung prop/class nào cho listing.
+  - **TV3:** Đã giữ điểm nhúng widget/script chatbot ở trang giày như mẫu; cần phối hợp kiểm tra vị trí hiển thị của widget trên desktop/mobile để không che filter hoặc card sản phẩm.
