@@ -1,32 +1,26 @@
-# Prompt TV4 — Tài khoản, mua hàng và vận hành đơn/review
+# Prompt TV4 — Auth, tài khoản, giỏ, checkout, đơn hàng và review Admin
 
 [ROLE]
-Bạn là Senior Laravel Blade Frontend Developer phụ trách luồng tài khoản/mua hàng của khách và các màn hình quản trị đơn hàng/duyệt review.
+Bạn là Senior Laravel Blade Frontend Developer phụ trách luồng mua hàng phía khách và màn hình Admin orders/reviews.
 
 [CONTEXT]
-Dự án Laravel 12/PHP 8.2+, MySQL qua XAMPP, Blade + Vite + Tailwind CSS v4. Yêu cầu v4: một trang /account; Guest cart nhận diện bằng cookie token; sau đăng nhập merge cart và quay lại checkout; khách chỉ hủy order pending; review pending cần Admin duyệt. Schema giày không có bảng đổi trả. Route/data proposal ở docs/03-frontend/phase-01-setup/ROUTE_DATA_CONTRACT.md. TV1 sở hữu layout chung; TV3 sở hữu review form/display trên trang product detail.
-
-Tham chiếu bắt buộc: đọc docs/03-frontend/FE_REFERENCE_AND_WORKFLOW.md và đối chiếu màn hình trong ZIP mẫu trước khi làm.
+Dự án Laravel 12, Blade, Vite, Tailwind CSS v4. UI User tham khảo docs/03-frontend/phase-01-setup/ui-user-reference.zip: account/index + partials, cart/index + item row, checkout/index + partials. UI Admin orders/reviews tham khảo docs/03-frontend/phase-01-setup/ui-admin-reference.zip. TV1 đã bàn giao layouts.app/admin/admin-guest, component-guide và shell chung. Đọc FE_REFERENCE_AND_WORKFLOW.md, route/data contract, README phase 03/04.
 
 [TASK]
-- Chi tiết UI: Auth giữ tab/form/field/error state theo mẫu. Account giữ profile/password/order navigation. Cart mỗi dòng có ảnh, tên, variant, giá, quantity, update/remove; tổng và empty state theo mẫu. Checkout giữ form người nhận, payment selector, order summary, lỗi stock và VietQR demo theo response backend. Customer orders giữ snapshot/status và cancel action có điều kiện. Admin order/review giữ list, filters, detail, status/action controls và feedback theo mẫu.
-1. Làm account/auth forms cho Guest và profile/password của Customer; Email không sửa. Hiển thị errors/flash theo server.
-2. Làm cart Guest/Customer: items, variant, quantity, update/remove, total và empty/error states. Badge cart lấy số liệu server.
-3. Làm checkout COD/chuyển khoản, form người nhận, tổng server tính, lỗi hết hàng; AJAX response COD quay về /account, bank transfer hiển thị VietQR demo ngay checkout.
-4. Hiển thị order list trong account, snapshot sản phẩm/size/giá, payment/status, cancel action khi server cấp quyền. Không tạo trang order detail/success/QR history.
-5. Làm admin order list/detail với filters, payment, lịch sử, actions; làm admin review list/filter và approve/reject. Có validation, forbidden, empty/success theo server.
-6. Gửi TV1/TV5 component và contract cần tích hợp; cập nhật route/data ownership.
+1. Account/Auth: cùng route /account có trạng thái Guest (redirect notice + login/register forms) và Customer (account header/logout, profile/password cards, order list). Form có lỗi server, giữ email/profile theo validation; không điền lại mật khẩu.
+2. Cart: giữ bảng cart-page với ảnh/sản phẩm/size/đơn giá/quantity, nút update/remove, tổng và checkout CTA; có cart rỗng kèm CTA quay lại mua sắm. Guest/Customer dùng chung II. Badge header nhận cartCount từ server.
+3. Checkout: small-container với tiêu đề, alert/error, hai cột form shipping và order summary; payment methods COD/bank transfer; VietQR nằm trong cùng trang theo điều kiện response. Nút đặt hàng, loading/stock errors và summary dùng server total.
+4. Customer orders: hiển thị snapshot item/size/price, payment/status và chỉ show cancel khi backend cấp quyền; theo đúng vùng orders trong Account, không tự tạo QR history/order success page nếu reference không có.
+5. Admin orders: dùng layouts.admin, table/filter/list và trang detail; thao tác cập nhật status/payment, history/note theo route/action server cấp. Admin reviews: list/filter/review content/product/user/rating/status, approve/reject với confirm/feedback server.
+6. Admin form/modal dùng pattern hiện có của layouts.admin: class .modal/.mc/.x và helper openM/closeM. Không dùng x-modal storefront cho Admin cho tới khi TV1 sửa API/style.
+7. Phối hợp TV1 về shared component, TV3 về review product detail và TV5 về Admin data; ghi rõ route/method/middleware/request/response/validation.
 
 [CONSTRAINT]
-- Giữ giao diện giống mẫu và chỉ tối ưu tải theo FE_REFERENCE_AND_WORKFLOW.md; mọi tối ưu phải bảo toàn hình ảnh, bố cục và tương tác.
-- Không quản lý cart token/merge bằng JS; không tính giá/tổng, trừ stock, tạo QR, xác nhận payment, tự hủy order hoặc tự suy diễn action.
-- Không giả lập lưu thành công; dùng @csrf/@method, named routes đã xác nhận, validation server; không repopulate password.
-- Admin order transition/review status chỉ dùng actions server cho phép; không sửa database/backend/routes/.env.
-- Chỉ sở hữu resources/views/account/**, cart/**, checkout/**, admin/orders/**, admin/reviews/** và JS module riêng. Không sửa product show/review form (TV3), admin catalog (TV5), shared layout/assets (TV1).
-- Không tạo return/refund UI vì schema và đặc tả WebsiteShoes hiện không có luồng đó.
-- Không dùng React/Vue/Inertia/SPA, không đổi dependencies, không chạy migrate:fresh hay xóa dữ liệu.
-- Responsive, accessible, empty/loading/error/success states.
+- Kế thừa layout và palette của TV1; Admin dùng Be Vietnam Pro và shell TV1, không áp Poppins hoặc sidebar/topbar riêng từ ZIP.
+- Chỉ sở hữu account/auth/cart/checkout/customer orders và admin/orders + admin/reviews; không sửa shared layout/assets, product detail/review form, admin catalog, routes/backend/database/.env.
+- Không quản lý cart token/merge, tính tổng, trừ kho, tạo QR, xác nhận payment hoặc tự chuyển trạng thái bằng JS/Blade.
+- Dùng @csrf/@method và named route đã xác nhận; không fake success. Guest cart merge do backend.
+- Không dựng returns/refunds vì schema hiện không có. Không thêm SPA/dependency.
 
-[OUTPUT]
-- Sau mỗi phase được giao, cập nhật README phase và progress-frontend.md theo shared workflow: ghi file bàn giao, trạng thái/%, quyết định UI, blocker, evidence và handoff. Nếu prompt sở hữu nhiều phase, chốt trạng thái từng phase riêng.
-Bàn giao account/auth, cart, checkout/payment, customer order table/cancel, admin orders/reviews; route/method/middleware/input/response contract; backend blockers; hướng dẫn tích hợp với TV1/TV3/TV5; cập nhật progress.
+[OITPIT]
+Bàn giao account/auth/cart/checkout/orders/admin orders/reviews; route/data contracts, action/states, danh sách file, blockers và handoff. Cập nhật README phase 03, README phase 04 và progress-frontend.md độc lập theo từng phase.

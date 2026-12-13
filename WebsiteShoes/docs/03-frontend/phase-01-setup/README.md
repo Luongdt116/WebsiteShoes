@@ -15,9 +15,19 @@ TV1 sở hữu layout, tokens, component, entry point và điều phối tích h
 
 ## Snapshot bàn giao phase
 - **Trạng thái:** Hoàn tất bàn giao FE nền tảng (chờ backend khớp route & data)
-- **Tiến độ:** 90% (còn 10% đối chiếu screenshot baseline vào `ui-reference/` nếu giảng viên yêu cầu)
+- **Tiến độ:** 90% (chờ xử lý các gap UI/contract được liệt kê bên dưới và chốt route/data với backend).
 - **Hoàn tất / file chính:** Đã hoàn thiện toàn bộ layouts (`app`, `admin`, `admin-guest`), partials, 6 shared components, trang `home`/`about`/`contact`, `app.css`/`app.js` theo Vite + Tailwind v4 và `component-guide.md`.
 - **Quyết định UI/data:** Dùng `Be Vietnam Pro`, màu chủ đạo `#ff523b`, fallback an toàn qua `Route::has(...) ? route(...) : url(...)` để không lỗi khi backend chưa khai báo route. Đặt sẵn `@includeIf('chatbot.partials._widget')` ở trang chủ cho TV3.
 - **Blocker/route-data còn thiếu:** Chờ backend đăng ký các route trong `ROUTE_DATA_CONTRACT.md` và truyền `$bestSellerProducts`, `$newestProducts`, `$featuredCategories`, `$cartCount` cho trang chủ/header.
 - **Bằng chứng đối chiếu mẫu:** Đã đồng bộ từ giao diện Hucestore hoàn chỉnh (header, hero banner, danh mục, thẻ sản phẩm, trang giới thiệu/liên hệ, khung admin).
 - **Bước tiếp theo / TV nhận handoff:** TV2 nhận handoff `layouts.app` + `<x-product-card>` + `<x-pagination>` cho Phase 02; TV3 nhận điểm chờ `@includeIf` cho Chatbot; TV4 & TV5 nhận `layouts.app`, `layouts.admin`, `layouts.admin-guest`.
+## UI tham chiếu
+- User/Customer: docs/03-frontend/phase-01-setup/ui-user-reference.zip.
+- Admin: docs/03-frontend/phase-01-setup/ui-admin-reference.zip.
+## Gap sau rà soát UI User/Admin
+1. Thiếu trang resources/views/admin/auth/login.blade.php dù Admin sample có login screen.
+2. x-badge tạo class ui-badge nhưng Admin layout chỉ định nghĩa .badge và class trạng thái.
+3. x-modal storefront dùng modal-content/close-modal/closeModal; Admin layout dùng .mc/.x/openM/closeM.
+4. Contact form đang giả lập success bằng JS, chưa POST route/CSRF; cần route thật hoặc ghi blocker.
+5. Icon menu mobile cần keyboard/focus support mà không đổi hình thức.
+6. Hero image1.png khoảng 2.6 MB; tối ưu tải nhưng giữ nguyên asset/crop/ngoại hình.

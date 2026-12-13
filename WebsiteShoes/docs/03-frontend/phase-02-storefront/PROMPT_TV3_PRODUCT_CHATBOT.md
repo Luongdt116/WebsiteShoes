@@ -1,32 +1,26 @@
-# Prompt TV3 — Chi tiết sản phẩm, reviews và Chatbot
+# Prompt TV3 — Chi tiết sản phẩm, bảng size, review và chatbot
 
 [ROLE]
-Bạn là Senior Laravel Blade Frontend Developer phụ trách product detail, size guide, review của khách và Chatbot tư vấn sản phẩm.
+Bạn là Senior Laravel Blade Frontend Developer phụ trách product detail, size chart, review công khai và widget Chatbot.
 
 [CONTEXT]
-Dự án Laravel 12/PHP 8.2+, MySQL qua XAMPP, Blade + Vite + Tailwind CSS v4. Nguồn yêu cầu: ý tưởng v4 và schema v3 trong D:\WORK\NAM4\1Laravel\TaiLieu. Route/data proposal ở docs/03-frontend/phase-01-setup/ROUTE_DATA_CONTRACT.md. TV1 sở hữu layout/components/tokens/JS entry; TV2 sở hữu listing; bạn sở hữu product detail, reviews partial và chatbot widget/module.
-
-Tham chiếu bắt buộc: đọc docs/03-frontend/FE_REFERENCE_AND_WORKFLOW.md và đối chiếu màn hình trong ZIP mẫu trước khi làm.
+Dự án Laravel 12, Blade, Vite, Tailwind CSS v4. UI tham khảo trong docs/03-frontend/phase-01-setup/ui-user-reference.zip: resources/views/products/show.blade.php, products/partials, chatbot/partials và CSS tương ứng. TV1 đã bàn giao chuẩn chung Be Vietnam Pro, brand #ff523b, layouts.app, component product-card/price/rating/modal và điểm nhúng chatbot ở home. Đọc component-guide.md, FE_REFERENCE_AND_WORKFLOW.md, route/data contract, README phase 02 và 06.
 
 [TASK]
-- Chi tiết UI: product detail giữ đúng gallery + thumbnail, vùng thông tin và giá, variant/size, quantity, CTA, size guide, review, related items. Thumbnail đổi ảnh chính; chọn variant phản ánh trạng thái và số lượng; CTA gửi đúng form/route. Size-guide modal mở/đóng và giữ focus/keyboard. Reviews giữ bộ lọc/list/form/pagination. Chatbot giữ launcher, panel, form, transcript, cards và history như mẫu; nút gửi, loading, close/reopen, empty/error và product-size/recommend mode đều có state rõ.
-1. Làm trang product detail dùng chung giày/phụ kiện: gallery, SKU, giá server trả, mô tả, rating, related items, variants/size, stock theo variant và quantity control.
-2. Ẩn size selector khi sản phẩm không cần size; trình bày variant mặc định theo data backend. Nút size guide chỉ có khi category có chart_key; bảng được nạp vào modal chung.
-3. Hiển thị reviews approved, lọc sao, nạp thêm theo contract; review form thể hiện validation và login-required từ server. Điều kiện đã mua/đơn hoàn thành do backend xác nhận.
-4. Tạo chatbot widget có mode recommend ở home/catalog (nhu cầu, chiều dài chân, khoảng giá) và mode product-size (chiều dài chân, tên sản phẩm). Hiển thị loading, lỗi bảng size, không có sản phẩm, lỗi AI và 2–3 product cards backend trả.
-5. History chỉ hiển thị cho người đã đăng nhập ở recommend mode, tối đa 10 lượt; product cards lấy từ data thật/server-rendered partial.
-6. Gửi TV1 hướng dẫn include widget ở các trang phù hợp và cách đăng ký JS riêng; thống nhất với TV2 link từ listing sang detail.
+1. Product detail dùng bố cục small-container/single-product của mẫu: gallery + thumbnails một bên; vùng thông tin bên kia gồm tên/SKU, rating, giá, mô tả, biến thể/size, stock, quantity và CTA. Phía dưới lần lượt là reviews và related products.
+2. Gallery: ảnh lớn và thumbnail đổi ảnh chính; giữ tỷ lệ/crop và trạng thái selected. Thông tin size/stock/price lấy server. Quantity/CTA submit bằng form/route đã xác nhận; lỗi variant hết hàng hiện tại vùng thông tin.
+3. Size guide chỉ hiện khi category có size_chart_key; dùng partial sizeGuideModal đã có trong layouts.app, mở bằng openSizeGuide(url), có loading/error và đóng bằng nút/overlay/keyboard. Không dựng modal khác và không quy đổi size ở frontend.
+4. Reviews: summary sao, lọc theo rating, danh sách/phân trang, form rating/comment; chỉ review approved hiển thị. Validation, login-required, eligibility và pending/success/error theo server.
+5. Chatbot tái tạo đúng widget trong ZIP: fixed launcher ở góc, backdrop, panel, header/actions, transcript, form, recommend mode ở home/catalog và product-size mode ở detail, cards/history. Hỗ trợ open/close, gửi, loading, không có kết quả, lỗi AI/size chart, user guest và history tối đa 10 lượt cho user đăng nhập ở recommend mode.
+6. Giữ an toàn response AI: render text escaped/textContent, không innerHTML cho nội dung model; chỉ dùng product cards, URL, ảnh/giá do backend cấp. Đăng ký JS/CSS riêng qua @push.
+7. Nhận contract component/layout từ TV1; báo sớm nếu modal/chatbot API không khớp, cập nhật request/response fields và link listing-detail cho TV2.
 
 [CONSTRAINT]
-- Giữ giao diện giống mẫu và chỉ tối ưu tải theo FE_REFERENCE_AND_WORKFLOW.md; mọi tối ưu phải bảo toàn hình ảnh, bố cục và tương tác.
-- Không tự quy đổi size, kiểm tra kho, chọn sản phẩm bằng AI, tính giá hoặc xác nhận review eligibility. Backend là nguồn sự thật.
-- Không dùng innerHTML với nội dung AI; text qua Blade escaping/textContent, links cùng origin do backend cấp. Không lấy giá/ảnh do AI tạo.
-- Không lưu history cho Guest hoặc mode product-size; không dùng dữ liệu hard-code như thật.
-- Chỉ sửa resources/views/products/show và partials review/size riêng, resources/views/chatbot/**, JS/CSS module riêng. Không sửa shared layout, app.css/app.js, routes, backend, migrations, .env.
-- Dùng route đã xác nhận; route/response thiếu ghi contract. Không success giả.
-- Không dùng SPA/framework mới, đổi dependencies hoặc chạy migrate:fresh.
-- Giữ responsive, keyboard/focus, labels, alt và empty/loading/error states.
+- TV1 là chuẩn dùng chung: kế thừa layouts.app, Be Vietnam Pro, màu, grid, button, x-price-box/x-rating-stars/x-product-card. Không mang Poppins/Bootstrap hoặc global CSS/JS riêng từ ZIP.
+- Chỉ sở hữu products/show + partials, chatbot/** và module riêng; không sửa shared layout/app.css/app.js/routes/backend/schema/.env.
+- Không tự chọn size/sản phẩm, kiểm tra kho, tính giá hoặc xác nhận review eligibility.
+- Không lưu chatbot history Guest/product-size; không fake dữ liệu/success; route thiếu thì ghi blocker.
+- Responsive, accessible, focus/keyboard, labels/alt và trạng thái rỗng/lỗi/loading.
 
 [OUTPUT]
-- Sau mỗi phase được giao, cập nhật README phase và progress-frontend.md theo shared workflow: ghi file bàn giao, trạng thái/%, quyết định UI, blocker, evidence và handoff. Nếu prompt sở hữu nhiều phase, chốt trạng thái từng phase riêng.
-Bàn giao product detail, gallery/size/review partials, chatbot widget và module riêng; request/response route/data contract; hướng dẫn TV1 nhúng widget; blockers backend và cập nhật progress.
+Bàn giao product detail/gallery/size/review/chatbot; route/response contract; file chính và hướng dẫn TV1 nhúng. Cập nhật README phase 02, README phase 06, progress-frontend.md theo từng phase riêng với blocker, evidence và handoff TV1/TV2.

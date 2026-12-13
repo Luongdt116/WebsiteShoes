@@ -30,3 +30,14 @@
 - Không sửa trực tiếp `layouts/*`, `resources/css/app.css` hoặc `resources/js/app.js`.
 - Đẩy CSS/JS riêng của từng trang qua `@push('styles')` và `@push('scripts')`.
 - TV3 nhúng Chatbot qua `@includeIf('chatbot.partials._widget', ...)` (đã đặt sẵn điểm chờ ở cuối `home/index.blade.php`).
+## Kết quả rà soát sau khi có UI User/Admin
+
+TV1 đã bám gần sát bố cục mẫu ở header/footer/home/about và Admin shell. Các điểm cần chốt trước khi coi Phase 01 hoàn tất:
+- Admin login: mẫu có resources/views/admin/auth/login.blade.php nhưng dự án hiện chưa có view này. TV1 sở hữu admin-guest shell nên bổ sung trang login và nối đúng contract server.
+- Badge Admin: x-badge hiện xuất class ui-badge, còn layouts.admin chỉ style .badge và các class trạng thái. Dùng trong Admin sẽ không có style đúng.
+- Modal Admin: x-modal dùng modal-content/close-modal và closeModal; layouts.admin dùng .modal/.mc/.x cùng openM/closeM. Hai API/style chưa tương thích.
+- Contact: pages/contact.blade.php hiện dùng JavaScript giả lập thành công, không POST tới route và không có CSRF. Giữ UI mẫu nhưng bỏ success giả; chờ route thật hoặc ghi blocker.
+- Mobile menu: icon ảnh đang gọi onclick, chưa phải button có keyboard/focus đầy đủ. Bọc bằng button không đổi hình thức để đáp ứng accessibility.
+- Tải ảnh: public/images/image1.png khoảng 2.6 MB; giữ nguyên nội dung/crop nhưng nên có bản tối ưu và kích thước hiển thị phù hợp cho hero.
+
+Cho tới khi TV1 đồng bộ badge/modal, TV4/TV5 dùng class/helper Admin hiện có (.badge + class trạng thái; .modal/.mc/.x + openM/closeM), không dùng x-badge/x-modal trong layouts.admin.

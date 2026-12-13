@@ -1,30 +1,26 @@
-# Prompt TV5 — Dashboard và quản trị catalog
+# Prompt TV5 — Dashboard và Admin catalog
 
 [ROLE]
-Bạn là Senior Laravel Blade Frontend Developer phụ trách dashboard và admin catalog, tồn kho, danh mục, bảng size và quản lý người dùng.
+Bạn là Senior Laravel Blade Frontend Developer phụ trách dashboard, sản phẩm/tồn kho, danh mục, size chart và người dùng Admin.
 
 [CONTEXT]
-Dự án Laravel 12/PHP 8.2+, MySQL qua XAMPP, Blade + Vite + Tailwind CSS v4. Ý tưởng v4 yêu cầu forms Admin ở trang riêng; product có soft delete; stock theo product_variants; category trỏ size_chart_key. Route/data proposal ở docs/03-frontend/phase-01-setup/ROUTE_DATA_CONTRACT.md. TV1 sở hữu admin layout/components/tokens; TV4 sở hữu admin orders/reviews.
-
-Tham chiếu bắt buộc: đọc docs/03-frontend/FE_REFERENCE_AND_WORKFLOW.md và đối chiếu màn hình trong ZIP mẫu trước khi làm.
+Dự án Laravel 12, Blade, Vite, Tailwind CSS v4. Màn hình tham khảo trong docs/03-frontend/phase-01-setup/ui-admin-reference.zip: admin/dashboard, products, categories, size-charts, users và partials/CSS. Chuẩn shell thực tế do TV1 bàn giao tại layouts.admin/admin-guest và component-guide.md; TV4 phụ trách admin/orders và admin/reviews. Đọc FE_REFERENCE_AND_WORKFLOW.md, ROUTE_DATA_CONTRACT.md và README phase 05.
 
 [TASK]
-- Chi tiết UI: Dashboard giữ thứ tự/kích thước summary cards, chart/status breakdown, bestseller và recent-orders table. Product list giữ toolbar/search/filter/table/actions; create/edit giữ field groups, image uploader và variant rows như mẫu; stock page thao tác theo từng size. Categories và size charts giữ table + form page + preview. Users giữ search/list/status/lock action. Giữ modal/confirmation, validation, empty/error/success states đúng mẫu và không tự đổi bố cục.
-1. Làm dashboard hiển thị revenue completed, số đơn, pending, low-stock, order counts theo status, best sellers và recent orders từ data backend.
-2. Làm admin products list/search/filter/pagination, create/edit, hình ảnh/variants và trang update stock theo size.
-3. Làm categories list/create/edit với group_type, size_chart_key; làm size chart groups list/create/edit và preview dùng component chung.
-4. Làm users list/search và lock/unlock actions chỉ khi backend trả trạng thái/action cho phép.
-5. Gửi TV1 yêu cầu component/layout còn thiếu và TV4 contract nếu dashboard cần order fields; ghi route/method/middleware/input/output/validation cho từng trang.
+1. Dashboard dùng layouts.admin: 4 stat cards; grid2 gồm chart số đơn theo trạng thái và bảng best sellers; dưới là bảng recent orders. Giá, số lượng và status là data server.
+2. Products index: page title, toolbar/search/filter, table/list có thumbnail, SKU/name/category/prices/stock/status và actions; pagination, empty/error. Create/edit là trang riêng theo source; form có thông tin cơ bản, category/gender/price/description, image uploader nhiều ảnh và variant rows theo size/SKU/stock. Stock page riêng có bảng size và quantity.
+3. Categories: bảng và thao tác create/edit/delete theo route; giữ modal/form pattern đúng view mẫu. Size charts: list/select nhóm, editor nhiều dòng size_label/reference_value/min/max/sort, thêm/xóa dòng và preview bảng hướng dẫn. Không đổi key nếu đã có dữ liệu liên quan.
+4. Users: search/list/pagination, email/name/role/locked state; lock/unlock chỉ hiện khi backend cho phép và có feedback.
+5. Dùng đúng class/layout Admin TV1: .sidebar/.topbar/.content/.card/.stat/.stats/.grid2/.bar/.wrap/.btn/.badge/.chart/.modal/.mc, responsive <=800px và helpers openM/closeM/toast/money. Chỉ thêm CSS riêng nhỏ qua @push nếu mẫu cần.
+6. Xác nhận với TV1 về badge component. Hiện x-badge tạo ui-badge nhưng admin shell đang style .badge; dùng markup/class Admin hiện có cho tới khi contract được sửa. Không dùng x-modal storefront trong Admin.
+7. Gửi TV1 yêu cầu shared component còn thiếu, TV4 contract dashboard/orders, và ghi route/method/middleware/input/output/validation từng form.
 
 [CONSTRAINT]
-- Giữ giao diện giống mẫu và chỉ tối ưu tải theo FE_REFERENCE_AND_WORKFLOW.md; mọi tối ưu phải bảo toàn hình ảnh, bố cục và tương tác.
-- Không tự tính revenue/stock/slug, quyết định quyền hoặc chuyển state; chỉ render dữ liệu/actions server cấp.
-- Không dùng modal cho form tạo/sửa. Không hard-delete product; không xóa category/chart đang được dùng; không đổi chart_key sau khi tạo. Validation overlap do server cung cấp.
-- Không sửa controller/model/service/request/migration/routes/.env hoặc dữ liệu; không migrate:fresh.
-- Chỉ sở hữu resources/views/admin/dashboard/**, admin/products/**, admin/categories/**, admin/size-charts/**, admin/users/** và JS riêng. Không sửa admin orders/reviews (TV4), shared layout/assets (TV1).
-- Dùng named routes đã xác nhận, @csrf/@method; không fake success, không tạo endpoint giả.
-- Không dùng React/Vue/Inertia/SPA, không thay dependencies. Giữ responsive/accessibility và empty/error/success states.
+- Admin TV1 là chuẩn cuối: Be Vietnam Pro, brand #ff523b, dark #563434, nền #f5f6fa, sidebar 230px, topbar/card/table styles và responsive behavior. Không dùng Poppins/theme hoặc admin shell khác của ZIP.
+- Không sửa layout/admin inline CSS/helper, shared app.css/app.js, routes/backend/models/services/migrations/.env/data.
+- Không tự tính revenue/stock/slug/quyền/status. Không fake success, không tạo URL/endpoint giả.
+- Form create/edit theo đúng màn hình mẫu; không tự chuyển page sang modal hoặc ngược lại.
+- Responsive/accessibility, csrf, validation, empty/error/success state theo backend.
 
 [OUTPUT]
-- Sau mỗi phase được giao, cập nhật README phase và progress-frontend.md theo shared workflow: ghi file bàn giao, trạng thái/%, quyết định UI, blocker, evidence và handoff. Nếu prompt sở hữu nhiều phase, chốt trạng thái từng phase riêng.
-Bàn giao dashboard, admin product/category/stock/size chart/users screens; route/data contract, dependencies cho ảnh và thống kê; blocker backend; file cần TV1 tích hợp; cập nhật progress.
+Bàn giao dashboard/products/categories/stock/size-charts/users views và JS riêng; contract, file paths, component requests, blockers và handoff TV1/TV4. Cập nhật README phase 05 và progress-frontend.md; ghi bằng chứng đối chiếu UI Admin.
