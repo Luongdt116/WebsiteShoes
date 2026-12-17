@@ -7,7 +7,7 @@ Cập nhật sau mỗi buổi làm hoặc lần bàn giao. Điền tên/ngày kh
 |---|---|---|---|---|---|---:|---|
 | TV1 | Shared layouts/components, tokens, home/about/contact, integration | phase-01-setup | TV1 | — | Chờ review | 90% | Còn các gap UI/contract được liệt kê trong README Phase 01; chờ backend đăng ký route/data |
 | TV2 | Catalog listing giày/phụ kiện và filters | phase-02-storefront | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận handoff `layouts.app`, `<x-product-card>`, `<x-pagination>` từ TV1 |
-| TV3 | Product detail, size chart, public reviews, chatbot | phase-02/06 | Như Kiên | Nhu_Kien | Đang làm | 35% | Hoàn thành Product detail (`show`, `_gallery`, `_info`, `_size-selector`, `_related`, `product-detail.css/js`); đang tiếp tục Reviews & Chatbot; chờ backend đăng ký route/data |
+| TV3 | Product detail, size chart, public reviews, chatbot | phase-02/06 | Như Kiên | Nhu_Kien | Đang làm | 55% | Hoàn thành toàn bộ Phase 02 (`show`, `_gallery`, `_info`, `_size-selector`, `_related`, `_reviews`, `_review-list`, `_review-form`, `product-detail.css/js`); tiếp tục Phase 06 Chatbot; chờ backend đăng ký route/data |
 | TV4 | Customer account/cart/checkout/orders; Admin orders/reviews | phase-03/04 | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận handoff `layouts.app`, `layouts.admin`, `layouts.admin-guest`, `<x-badge>`, `<x-modal>` |
 | TV5 | Admin dashboard/catalog/inventory/size charts/users | phase-05-admin | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận handoff `layouts.admin`, helper JS `openM/closeM/toast/money` và `<x-badge>` |
 
@@ -17,7 +17,7 @@ Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn 
 | Phase | TV phụ trách | Trạng thái | Tiến độ | Handoff/blocker |
 |---|---|---|---:|---|
 | 01 Setup | TV1 | Chờ review | 90% | Còn gap UI/contract ở README Phase 01; chờ backend đăng ký route/data |
-| 02 Storefront | TV2, TV3 | Đang làm | 35% | TV3 xong Product detail (Gallery, Info, Size selector, Related), tiếp tục Reviews; chờ backend đăng ký route/data |
+| 02 Storefront | TV2, TV3 | Chờ review | 85% | TV2 (Catalog) và TV3 (Product detail + Reviews) đã hoàn thành UI theo mẫu; còn chờ backend đăng ký route/data và TV3 nhúng chatbot mode size ở Phase 06 |
 | 03 Cart/Checkout/Account | TV4 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff nền tảng từ Phase 01 |
 | 04 Orders/Reviews | TV4 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff nền tảng từ Phase 01 |
 | 05 Admin | TV5 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff `layouts.admin` từ Phase 01 |
@@ -50,6 +50,7 @@ Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn 
 | 11/12/2026 | TV1 | Hoàn thiện Phase 01 (90%): bàn giao layouts (`app`, `admin`, `admin-guest`), partials, 6 shared components, trang `home`/`about`/`contact`, tokens `app.css`/`app.js` và `component-guide.md` | Dùng `Route::has` fallback URL theo `ROUTE_DATA_CONTRACT.md`; chờ backend cấp route/data thật; UI User/Admin tham chiếu đã có trong hai ZIP Phase 01 |
 | 13/12/2026 | Review FE | Đối chiếu UI User/Admin mới và chuẩn hóa đường dẫn tham chiếu trong prompt/README | User: docs/03-frontend/phase-01-setup/ui-user-reference.zip; Admin: docs/03-frontend/phase-01-setup/ui-admin-reference.zip |
 | 17/12/2026 | TV3 | Hoàn thành Nhóm 1 — Product Detail (35%): `products/show.blade.php`, `_gallery`, `_info`, `_size-selector`, `_related`, `public/css/product-detail.css`, `public/js/product-detail.js` | Dùng `Route::has` fallback cho `categories.size-chart`, `cart.add`, `products.index`, `accessories.index`; chờ backend đăng ký route/controller |
+| 17/12/2026 | TV3 | Hoàn thành Nhóm 2 — Reviews công khai (55%, xong phần Phase 02 của TV3): `_reviews`, `_review-list`, `_review-form` và logic lọc/tải thêm/gửi review trong `product-detail.js` | Dùng `Route::has` fallback cho `products.reviews`, `reviews.store`, `account`; chờ backend đăng ký route/controller và trả JSON contract |
 
 ### TV2 — Catalog (Phase 02)
 - **Trạng thái:** Đang hoàn thiện / chờ nối dữ liệu thật từ Controller & xác nhận route.

@@ -12,10 +12,10 @@ Danh sách giày và phụ kiện, bộ lọc/tìm kiếm, chi tiết sản ph�
 Dùng route/data proposal trong phase-01-setup/ROUTE_DATA_CONTRACT.md. Server trả dữ liệu/filter/pagination; Blade chỉ render. Không hard-code giá, stock, review hoặc chính sách.
 
 ## Snapshot bàn giao phase
-- Trạng thái: Chưa bắt đầu
-- Tiến độ: 0%
-- Hoàn tất / file chính: Chưa có
-- Quyết định UI/data: Theo prompt phase và FE_REFERENCE_AND_WORKFLOW.md
-- Blocker/route-data còn thiếu: Chưa rà soát
-- Bằng chứng đối chiếu mẫu: Chưa có
-- Bước tiếp theo / TV nhận handoff: Chưa phân công
+- Trạng thái: Chờ review (TV2 Catalog & TV3 Product Detail/Reviews đã xong UI; chờ backend nối route/data)
+- Tiến độ: 85% (TV3 hoàn thành 100% phần Product Detail & Public Reviews thuộc Phase 02)
+- Hoàn tất / file chính (TV3): `resources/views/products/show.blade.php`, `resources/views/products/partials/_gallery.blade.php`, `_info.blade.php`, `_size-selector.blade.php`, `_related.blade.php`, `_reviews.blade.php`, `_review-list.blade.php`, `_review-form.blade.php`, `public/css/product-detail.css`, `public/js/product-detail.js`
+- Quyết định UI/data: Bám sát `ui-user-reference.zip` và chuẩn TV1 (`layouts.app`, `<x-rating-stars>`, `<x-price-box>`, `<x-product-card>`, `#sizeGuideModal` + `openSizeGuide(url)`); dùng `Route::has` fallback cho các route chưa đăng ký
+- Blocker/route-data còn thiếu: Chưa có route/controller backend cho `products.show`, `categories.size-chart`, `cart.add`, `products.reviews`, `reviews.store`, `account`
+- Bằng chứng đối chiếu mẫu: Đã kiểm tra preview cục bộ khung `show.blade.php` + `_gallery.blade.php` cùng header/footer TV1 và đối chiếu 100% cấu trúc partials với `ui-user-reference.zip`
+- Bước tiếp theo / TV nhận handoff: TV3 chuyển sang Phase 06 (Chatbot) và nhúng widget mode `size` vào `products/show.blade.php`; backend nối controller/route theo `ROUTE_DATA_CONTRACT.md`
