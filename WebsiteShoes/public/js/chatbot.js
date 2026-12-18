@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', function () {
     const widget = document.getElementById('aiChatbotWidget');
-    if (!widget) return;
+    if (!widget || widget.dataset.chatbotInitialized === '1') return;
+    widget.dataset.chatbotInitialized = '1';
 
     const toggleBtn = document.getElementById('chatToggleBtn');
     const closeBtn = document.getElementById('chatCloseBtn');

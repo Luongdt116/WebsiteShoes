@@ -2,6 +2,9 @@
     @push('styles')
         <link rel="stylesheet" href="{{ asset('css/chatbot.css') }}">
     @endpush
+    @push('scripts')
+        <script src="{{ asset('js/chatbot.js') }}"></script>
+    @endpush
 @endonce
 
 @php
@@ -48,7 +51,7 @@
 
         {{-- Vùng hội thoại cuộn độc lập ở giữa --}}
         <div class="chat-body" id="chatBody">
-            @includeIf('chatbot.partials._message', [
+            @include('chatbot.partials._message', [
                 'type' => 'ai',
                 'rawHtml' => $greeting ?? $defaultGreeting,
             ])
@@ -60,9 +63,9 @@
         {{-- Form nhập liệu ghim cố định ở đáy khung chat --}}
         <div class="chat-footer-form">
             @if($isRecommend)
-                @includeIf('chatbot.partials._form-recommend')
+                @include('chatbot.partials._form-recommend')
             @else
-                @includeIf('chatbot.partials._form-size', ['product' => $product ?? null])
+                @include('chatbot.partials._form-size', ['product' => $product ?? null])
             @endif
         </div>
     </div>

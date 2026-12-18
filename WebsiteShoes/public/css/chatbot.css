@@ -334,3 +334,21 @@
     color: #ff523b;
     transform: translateX(3px);
 }
+
+/* Responsive mobile */
+@media only screen and (max-width: 600px) {
+    .ai-chatbot-widget {
+        bottom: 16px;
+        right: 16px;
+    }
+
+    .chat-toggle-btn {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+
+    .chat-box-popup {
+        width: min(320px, calc(100vw - 32px));
+        max-height: 76vh;
+    }
+}

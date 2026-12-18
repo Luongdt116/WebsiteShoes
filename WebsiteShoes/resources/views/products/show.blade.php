@@ -9,17 +9,25 @@
 @section('content')
     <div class="small-container single-product">
         <div class="row">
-            @includeIf('products.partials._gallery')
-            @includeIf('products.partials._info')
+            @include('products.partials._gallery')
+            @include('products.partials._info')
         </div>
 
-        @includeIf('products.partials._reviews')
-        @includeIf('products.partials._related')
+        @include('products.partials._reviews')
+        @include('products.partials._related')
     </div>
 
-    {{-- Điểm chờ nhúng Chatbot mode size (Phase 06 - Task 14) --}}
+    @if($product->category?->size_chart_key)
+        @include('chatbot.partials._widget', [
+            'mode' => 'size',
+            'product' => $product,
+        ])
+    @endif
 @endsection
 
 @push('scripts')
     <script src="{{ asset('js/product-detail.js') }}"></script>
+    @if($product->category?->size_chart_key)
+        <script src="{{ asset('js/chatbot.js') }}"></script>
+    @endif
 @endpush
