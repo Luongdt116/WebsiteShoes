@@ -8,10 +8,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const backdrop = document.getElementById('chatBackdrop');
     const chatBox = document.getElementById('chatBox');
     const chatBody = document.getElementById('chatBody');
+    const historyContainer = document.getElementById('aiHistoryContainer');
     const resultContainer = document.getElementById('aiResult');
     const form = widget.querySelector('form');
     const submitBtn = document.getElementById('aiSubmitBtn');
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
+    let historyLoaded = false;
 
     function scrollToBottom() {
         if (chatBody) {
@@ -59,6 +62,27 @@ document.addEventListener('DOMContentLoaded', function () {
         return `Tôi cần tìm giày phục vụ nhu cầu ${needType}${genderPhrase} với chiều dài chân là ${foot} cm${pricePhrase}`;
     }
 
+    async function loadHistoryIfNeeded() {
+        const historyUrl = widget.dataset.historyUrl;
+        if (!historyUrl || historyLoaded || !historyContainer) return;
+
+        historyLoaded = true;
+        try {
+            const res = await fetch(historyUrl, {
+                headers: { 'Accept': 'application/json' },
+            });
+            if (!res.ok) return;
+
+            const data = await res.json();
+            if (data.html) {
+                historyContainer.innerHTML = data.html;
+                scrollToBottom();
+            }
+        } catch (err) {
+            // Bỏ qua nếu không tải được lịch sử
+        }
+    }
+
     function setExpanded(expanded) {
         widget.classList.toggle('is-expanded', expanded);
         if (expandBtn) {
@@ -76,6 +100,7 @@ document.addEventListener('DOMContentLoaded', function () {
             chatBox.style.display = 'none';
         } else {
             chatBox.style.display = 'flex';
+            loadHistoryIfNeeded();
             scrollToBottom();
         }
     }
@@ -88,6 +113,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const willExpand = !widget.classList.contains('is-expanded');
             chatBox.style.display = 'flex';
             setExpanded(willExpand);
+            loadHistoryIfNeeded();
         });
     }
 
@@ -162,12 +188,21 @@ document.addEventListener('DOMContentLoaded', function () {
                 const data = await res.json();
                 pendingTurn.remove();
 
-                if (res.ok && data.html) {
+                if (!res.ok) {
+                    if (res.status === 422 && data.errors) {
+                        const firstErr = Object.values(data.errors).flat()[0];
+                        appendAiNotice(firstErr || 'Thông tin nhập vào chưa hợp lệ.', true);
+                    } else if (res.status === 429) {
+                        appendAiNotice('Bạn gửi yêu cầu quá nhanh, vui lòng đợi một lát rồi thử lại nhé.', true);
+                    } else if (data.html) {
+                        resultContainer.insertAdjacentHTML('beforeend', data.html);
+                    } else {
+                        appendAiNotice(data.message || 'Hệ thống AI đang bận, vui lòng thử lại sau ít phút.', false);
+                    }
+                } else if (data.html) {
                     resultContainer.insertAdjacentHTML('beforeend', data.html);
-                } else if (res.ok && data.message) {
+                } else if (data.message) {
                     appendAiNotice(data.message, false);
-                } else {
-                    appendAiNotice(data.message || 'Hệ thống AI đang bận, vui lòng thử lại sau ít phút.', true);
                 }
             } catch (err) {
                 pendingTurn.remove();
