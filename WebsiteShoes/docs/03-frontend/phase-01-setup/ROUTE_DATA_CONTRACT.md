@@ -51,3 +51,44 @@ Returns/refunds are not present in the WebsiteShoes schema/idea. Do not create t
 - `$sizes`: danh sách size còn hàng cho trang giày
 - `$categories`: danh sách loại phụ kiện cho trang phụ kiện
 - Tùy chọn thông báo/lỗi từ server: `$validationErrors`, `$backendError`
+
+## TV3 — Product Detail, Size Guide, Public Reviews & Chatbot
+
+### Routes dự kiến (chờ backend xác nhận/đăng ký)
+- Chi tiết sản phẩm: `GET /products/{id}` (`products.show`)
+- Bảng hướng dẫn chọn size: `GET /categories/{key}/size-chart` (`categories.size-chart`)
+- Thêm vào giỏ hàng: `POST /cart/add` (`cart.add`)
+- Danh sách đánh giá công khai (AJAX): `GET /products/{id}/reviews` (`products.reviews`)
+- Gửi đánh giá mới (AJAX): `POST /reviews` (`reviews.store`)
+- Trang tài khoản/đăng nhập (chuyển hướng khi `401` ở review): `GET /account` (`account`)
+- Chatbot tư vấn / hỏi size (AJAX): `POST /chatbot/recommend` (`chatbot.recommend`)
+- Lịch sử Chatbot user đăng nhập (AJAX): `GET /chatbot/history` (`chatbot.history`)
+
+### Dữ liệu cần từ Controller (`products.show`)
+- `$product`: Model Product kèm `category` (`name`, `group_type`, `size_chart_key`), `images` (`image_url`, `sort_order`), `variants` (`id`, `size`, `stock_quantity`), `relatedProducts` (collection tương thích `<x-product-card>`), `sku`, `name`, `description`, `base_price`, `sale_price`, `rating_avg`, `review_count`.
+- `$initialReviews`: `Paginator` các review có `status = approved` kèm quan hệ `user` (`full_name` hoặc `name`), `rating`, `comment`, `created_at`.
+- `$ratingCounts`: mảng số lượng review theo sao (`[0 => total, 5 => ..., 4 => ..., 3 => ..., 2 => ..., 1 => ...]`).
+
+### Request / Response JSON contract (AJAX)
+1. **Size guide (`GET /categories/{key}/size-chart`):**
+   - Response `200`: `{ "html": "<table...>" }`; lỗi trả `{ "message": "..." }` (hiển thị trong `#sizeGuideModal` qua `openSizeGuide(url)` của TV1).
+2. **Thêm vào giỏ (`POST /cart/add`):**
+   - Request JSON: `{ "product_variant_id": number, "quantity": number }` (+ header `X-CSRF-TOKEN`).
+   - Response `200`: `{ "message": "...", "cart_count": number }`; lỗi hết hàng/validation trả non-2xx kèm `{ "message": "..." }`.
+3. **Lọc & tải thêm đánh giá (`GET /products/{id}/reviews?rating={0..5}&page={n}`):**
+   - Response `200`: `{ "html": "...", "has_more": bool, "next_page": number }` (HTML render từ `products.partials._review-list` với chỉ review `approved`).
+4. **Gửi đánh giá (`POST /reviews`):**
+   - Request JSON: `{ "product_id": number, "rating": 1..5|null, "comment": string|null }`.
+   - Response `401`: FE tự chuyển sang `/account?redirect=review`.
+   - Response `200`/`201`: `{ "message": "..." }` (trạng thái chờ duyệt `pending`); lỗi validation/eligibility trả non-2xx kèm `{ "message": "..." }`.
+5. **Chatbot tư vấn / hỏi size (`POST /chatbot/recommend`):**
+   - Mode `recommend`: `{ "mode": "recommend", "need_type": string, "gender": ""|"male"|"female"|"unisex", "foot_length_cm": number, "price_min"?: number, "price_max"?: number, "last_timestamp"?: string }`.
+   - Mode `size`: `{ "mode": "size", "product_id": number, "foot_length_cm": number, "last_timestamp"?: string }`.
+   - Response `200`: `{ "html": "..." }` (HTML render từ `chatbot.partials._turn` đã escape text AI và chỉ chứa product cards từ CSDL).
+   - Lỗi: `422` (`{ "errors": { ... } }`), `429` (rate limit), hoặc non-2xx kèm `{ "html": "..." }` / `{ "message": "..." }`.
+6. **Lịch sử Chatbot (`GET /chatbot/history`):**
+   - Chỉ gọi khi user đã đăng nhập (`auth()->check()`) ở mode `recommend` (Guest và mode `size` không có `data-history-url` và không lưu lịch sử).
+   - Response `200`: `{ "html": "..." }` (HTML render từ `chatbot.partials._history`, tối đa 10 lượt gần nhất).
+
+### Blocker hiện tại (TV3)
+- Toàn bộ 8 route trên và Controller/Service tương ứng chưa được đăng ký trong dự án đích (`routes/web.php` vẫn mặc định); các view TV3 hiện dùng `Route::has(...)` fallback URL để không lỗi khi render độc lập.
