@@ -64,3 +64,17 @@ Các route dưới đây chỉ là contract cần backend đăng ký/xác nhận
 | Tồn kho | GET `admin.products.stock` `/admin/products/{product}/stock`; PATCH route update chưa có tên thống nhất | `stocks[{variant_id}]` số nguyên không âm | Product kèm variants (size, variant_sku, stock_quantity); redirect + flash/errors; backend xác nhận route name PATCH, quyền, giới hạn và validation. View không tự tính tổng hay nhãn tồn |
 
 Reference: `ui-admin-reference.zip`, các file `resources/views/admin/products/{index,create,edit,stock}.blade.php`, `products/partials/_form.blade.php`, `_image-uploader.blade.php`, `_variant-row.blade.php`. TV5 áp dụng cấu trúc trường và bố cục; shell/font/tokens lấy từ TV1.
+
+
+## TV5 — Categories (giao diện đề xuất, backend chưa xác nhận)
+
+Các thao tác admin dự kiến dùng middleware `auth`, `not.locked`, `role:admin`; cần backend xác nhận. Routes chưa có trong `routes/web.php`.
+
+| Trang/form | Method + route dự kiến | Input | Output / validation cần xác nhận |
+|---|---|---|---|
+| Danh sách | GET `admin.categories.index` `/admin/categories` | `page` (nếu phân trang) | `$categories` paginator/collection: `id`, `name`, `group_type`, `slug`, `size_chart_key`; `$backendError` hoặc lỗi server. Empty state khi danh sách rỗng |
+| Tạo | GET `admin.categories.create`; POST `admin.categories.store` | `name`, `group_type` (`shoe`/`accessory` theo UI ref), `slug`, `size_chart_key`, `description`, `is_active` | POST redirect + flash/errors; xác nhận required/name uniqueness, group enum, slug rule/unique (view không tự tạo), size chart key tồn tại hoặc nullable, mô tả và active validation |
+| Sửa | GET `admin.categories.edit` `/admin/categories/{category}/edit`; PUT `admin.categories.update` `/admin/categories/{category}` | Cùng fields create | Category + `$sizeChartGroups`; redirect + flash/errors; cùng quy tắc validation và xử lý liên kết size chart |
+| Xóa | DELETE `admin.categories.destroy` `/admin/categories/{category}` | Không có form fields; CSRF + method spoofing | Redirect + flash/errors; backend xác nhận quy tắc khi category còn sản phẩm/liên kết size chart và soft/hard delete |
+
+Reference đối chiếu: `ui-admin-reference.zip`, `resources/views/admin/categories/index.blade.php` và trang `categories/edit.blade.php` (field/modal pattern). Category list/form giữ class Admin TV1; size chart editor thuộc chức năng kế tiếp.

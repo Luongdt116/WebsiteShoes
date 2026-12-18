@@ -9,7 +9,7 @@ Cập nhật sau mỗi buổi làm hoặc lần bàn giao. Điền tên/ngày kh
 | TV2 | Catalog listing giày/phụ kiện và filters | phase-02-storefront | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận handoff `layouts.app`, `<x-product-card>`, `<x-pagination>` từ TV1 |
 | TV3 | Product detail, size chart, public reviews, chatbot | phase-02/06 | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận điểm chờ `@includeIf('chatbot.partials._widget')` và `#sizeGuideModal` từ TV1 |
 | TV4 | Customer account/cart/checkout/orders; Admin orders/reviews | phase-03/04 | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận handoff `layouts.app`, `layouts.admin`, `layouts.admin-guest`, `<x-badge>`, `<x-modal>` |
-| TV5 | Admin dashboard/catalog/inventory/size charts/users | phase-05-admin | TV5 | — | Đang làm | 30% | Dashboard và Products/stock views đã tạo; backend route/data chưa đăng ký, chi tiết trong README phase 05 và ROUTE_DATA_CONTRACT.md |
+| TV5 | Admin dashboard/catalog/inventory/size charts/users | phase-05-admin | TV5 | — | Đang làm | 40% | Dashboard, Products/stock và Categories views đã tạo; backend route/data chưa đăng ký, chi tiết trong README phase 05 và ROUTE_DATA_CONTRACT.md |
 
 Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn tất.
 
@@ -20,7 +20,7 @@ Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn 
 | 02 Storefront | TV2, TV3 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff nền tảng từ Phase 01 |
 | 03 Cart/Checkout/Account | TV4 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff nền tảng từ Phase 01 |
 | 04 Orders/Reviews | TV4 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff nền tảng từ Phase 01 |
-| 05 Admin | TV5 | Đang làm | 30% | Dashboard + Products/stock views; chờ backend route/data và TV1/TV4 contract; categories/size-charts/users còn lại |
+| 05 Admin | TV5 | Đang làm | 30% | Dashboard + Products/stock + Categories views; chờ backend route/data và TV1/TV4 contract; categories/size-charts/users còn lại |
 | 06 Chatbot | TV3 | Chưa bắt đầu | 0% | Đã đặt sẵn `@includeIf` ở trang chủ |
 | 07 Acceptance | Cả nhóm | Chưa bắt đầu | 0% | Chưa có |
 
