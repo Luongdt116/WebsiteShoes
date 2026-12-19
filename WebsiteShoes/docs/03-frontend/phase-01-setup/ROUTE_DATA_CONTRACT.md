@@ -105,3 +105,18 @@ Middleware admin dự kiến `auth`, `not.locked`, `role:admin`. `routes/web.php
 | Mở khóa tài khoản | PATCH `admin.users.unlock` `/admin/users/{user}/unlock` | Không có field; id route | Redirect + flash success/error; xác nhận quyền, điều kiện mở khóa, state transition và audit |
 
 Reference: `ui-admin-reference.zip`, `resources/views/admin/users/index.blade.php`; dùng `.badge`/class Admin của shell TV1. Flash feedback dùng session do server trả về qua `layouts.admin`; không tạo success giả bằng JS.
+
+
+## TV4 — Admin Orders (UI bàn giao theo yêu cầu tiếp tục chức năng)
+
+Các route hiện chưa được đăng ký trong `routes/web.php`. Middleware dự kiến theo admin proposal: `auth`, `not.locked`, `role:admin`. Status labels/classes, allowed transitions, quyền thao tác và tổng tiền phải do server trả; Blade không suy diễn.
+
+| Trang/hoạt động | Method + route dự kiến | Input | Output / validation cần backend xác nhận |
+|---|---|---|---|
+| Danh sách | GET `admin.orders.index` `/admin/orders` | `q`, `status`, `page` | `$orders` paginator (id, order_code, customer_name, created_at, payment_method_label, total_amount, status_label, status_class), `$statusOptions`, `$backendError`; xác nhận status enum/search/page size |
+| Chi tiết | GET `admin.orders.show` `/admin/orders/{order}` | id route | `$order` kèm khách, payment labels/classes, server totals, items snapshot (`product_name`, `size`, `unit_price`, `quantity`, `line_total`), `can_update_status`, `allowedStatuses`, `can_update_payment`, `paymentStatusOptions`, `can_cancel`; lỗi not found/authorization |
+| Cập nhật trạng thái | PATCH `admin.orders.status` `/admin/orders/{order}/status` | `status` từ allowedStatuses server | Redirect + flash/errors; backend xác nhận enum, transition guard, role và validation |
+| Hủy đơn | PATCH `admin.orders.cancel` `/admin/orders/{order}/cancel` | id route | Redirect + flash/errors; backend xác nhận điều kiện hủy và lỗi nghiệp vụ |
+| Cập nhật thanh toán | PATCH `admin.orders.payment` `/admin/orders/{order}/payment` | `payment_status` từ options server | Redirect + flash/errors; backend xác nhận trạng thái hợp lệ, quyền và validation |
+
+Reference: `ui-admin-reference.zip`, `admin/orders/{index,show}.blade.php`; giữ list/detail, status badges dùng class `.badge` của shell TV1. Các action chỉ render khi route tồn tại và backend truyền cờ cho phép.

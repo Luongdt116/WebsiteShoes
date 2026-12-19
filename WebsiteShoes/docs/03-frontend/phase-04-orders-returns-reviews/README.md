@@ -12,10 +12,10 @@ Tên thư mục giữ theo docs mẫu. Schema v3 và ý tưởng v4 của Websit
 Order hiển thị snapshot tên/size/giá. Không tự suy diễn quyền, trạng thái, stock/refund hoặc review eligibility trong JavaScript.
 
 ## Snapshot bàn giao phase
-- Trạng thái: Chưa bắt đầu
-- Tiến độ: 0%
-- Hoàn tất / file chính: Chưa có
-- Quyết định UI/data: Theo prompt phase và FE_REFERENCE_AND_WORKFLOW.md
-- Blocker/route-data còn thiếu: Chưa rà soát
-- Bằng chứng đối chiếu mẫu: Chưa có
-- Bước tiếp theo / TV nhận handoff: Chưa phân công
+- Trạng thái: Đang làm
+- Tiến độ: 15%
+- Hoàn tất / file chính: Admin orders list/detail UI tại `resources/views/admin/orders/{index,show}.blade.php`; route/data contract bổ sung trong `ROUTE_DATA_CONTRACT.md`
+- Quyết định UI/data: Order list/detail dùng `layouts.admin`; tổng tiền, labels/classes trạng thái, quyền thao tác và allowed transitions lấy từ server. Action chỉ hiện khi route tồn tại và backend cho phép; flash feedback server-side.
+- Blocker/route-data còn thiếu: `routes/web.php` hiện chỉ đăng ký `/`; backend cần xác nhận admin order list/show/status/cancel/payment routes, middleware, fields và validation trong `ROUTE_DATA_CONTRACT.md`. Customer orders và reviews chưa triển khai.
+- Bằng chứng đối chiếu mẫu: Đối chiếu `admin/orders/index.blade.php` và `show.blade.php` trong `ui-admin-reference.zip`; dùng shell/style TV1, không dùng theme ZIP.
+- Bước tiếp theo / TV nhận handoff: Backend xác nhận order contract; TV4 tiếp tục customer orders và review moderation; TV1 xác nhận badge Admin và TV4 chốt dashboard/orders status-data contract.
