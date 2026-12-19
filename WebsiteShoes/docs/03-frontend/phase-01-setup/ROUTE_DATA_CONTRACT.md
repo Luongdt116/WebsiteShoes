@@ -78,3 +78,17 @@ Các thao tác admin dự kiến dùng middleware `auth`, `not.locked`, `role:ad
 | Xóa | DELETE `admin.categories.destroy` `/admin/categories/{category}` | Không có form fields; CSRF + method spoofing | Redirect + flash/errors; backend xác nhận quy tắc khi category còn sản phẩm/liên kết size chart và soft/hard delete |
 
 Reference đối chiếu: `ui-admin-reference.zip`, `resources/views/admin/categories/index.blade.php` và trang `categories/edit.blade.php` (field/modal pattern). Category list/form giữ class Admin TV1; size chart editor thuộc chức năng kế tiếp.
+
+
+## TV5 — Size charts (giao diện đề xuất, backend chưa xác nhận)
+
+Middleware dự kiến: `auth`, `not.locked`, `role:admin`. Tên route theo proposal `/admin/size-charts`; chưa đăng ký trong `routes/web.php`. Chart key hiện có không được chỉnh sửa trên form update để bảo toàn category references.
+
+| Trang/form | Method + route dự kiến | Input | Output / validation cần xác nhận |
+|---|---|---|---|
+| Danh sách/chọn nhóm | GET `admin.size-charts.index` `/admin/size-charts` | `chart_key` (filter chọn nhóm), `page` nếu phân trang | `$groups`: collection `{chart_key, chart_name, size_column_label, reference_column_label, rows[]}`; mỗi row có `size_label`, `reference_value`, `min_value`, `max_value`, `sort_order`; `$selectedGroup`, `$backendError` |
+| Tạo nhóm | GET `admin.size-charts.create`; POST `admin.size-charts.store` | `chart_key`, `chart_name`, `size_column_label`, `reference_column_label`, `rows[*][size_label|reference_value|min_value|max_value|sort_order]` | Redirect + flash/errors; backend xác nhận chart key format/unique, tên, rows required/unique, numeric min/max và quan hệ min ≤ max, sort order |
+| Sửa nhóm | GET `admin.size-charts.edit` `/admin/size-charts/{key}/edit`; PUT `admin.size-charts.update` `/admin/size-charts/{key}` | `chart_name`, labels và rows; chart key định danh route, không gửi đổi | Redirect + flash/errors; xác nhận quy tắc khi group đang được categories tham chiếu, cách lưu/thay rows và validation như create |
+| Xóa nhóm | DELETE `admin.size-charts.destroy` `/admin/size-charts/{key}` | CSRF + method spoofing | Redirect + flash/errors; backend xác nhận chặn xóa khi còn danh mục tham chiếu hay quy tắc khác |
+
+Reference: `ui-admin-reference.zip`, `admin/size-charts/{index,create,edit}` và `partials/_form.blade.php`, `_chart-row.blade.php`; dùng bố cục cấu trúc mẫu với tokens/classes TV1. Preview phản ánh giá trị đang nhập, không tính hay sửa dữ liệu server.

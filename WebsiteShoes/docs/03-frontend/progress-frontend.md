@@ -20,7 +20,7 @@ Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn 
 | 02 Storefront | TV2, TV3 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff nền tảng từ Phase 01 |
 | 03 Cart/Checkout/Account | TV4 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff nền tảng từ Phase 01 |
 | 04 Orders/Reviews | TV4 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff nền tảng từ Phase 01 |
-| 05 Admin | TV5 | Đang làm | 30% | Dashboard + Products/stock + Categories views; chờ backend route/data và TV1/TV4 contract; categories/size-charts/users còn lại |
+| 05 Admin | TV5 | Đang làm | 30% | Dashboard + Products/stock + Categories + Size charts views; chờ backend route/data và TV1/TV4 contract; categories/size-charts/users còn lại |
 | 06 Chatbot | TV3 | Chưa bắt đầu | 0% | Đã đặt sẵn `@includeIf` ở trang chủ |
 | 07 Acceptance | Cả nhóm | Chưa bắt đầu | 0% | Chưa có |
 
