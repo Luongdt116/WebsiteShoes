@@ -92,3 +92,16 @@ Middleware dự kiến: `auth`, `not.locked`, `role:admin`. Tên route theo prop
 | Xóa nhóm | DELETE `admin.size-charts.destroy` `/admin/size-charts/{key}` | CSRF + method spoofing | Redirect + flash/errors; backend xác nhận chặn xóa khi còn danh mục tham chiếu hay quy tắc khác |
 
 Reference: `ui-admin-reference.zip`, `admin/size-charts/{index,create,edit}` và `partials/_form.blade.php`, `_chart-row.blade.php`; dùng bố cục cấu trúc mẫu với tokens/classes TV1. Preview phản ánh giá trị đang nhập, không tính hay sửa dữ liệu server.
+
+
+## TV5 — Users (giao diện đề xuất, backend chưa xác nhận)
+
+Middleware admin dự kiến `auth`, `not.locked`, `role:admin`. `routes/web.php` hiện chưa đăng ký route users. Không hiển thị thao tác khóa/mở khóa nếu thiếu route tương ứng.
+
+| Trang/hoạt động | Method + route dự kiến | Input | Output / validation cần xác nhận |
+|---|---|---|---|
+| Danh sách/tìm kiếm | GET `admin.users.index` `/admin/users` | `q`, `status`, `page` | `$users` paginator (id, name/full_name, email, role, is_locked, created_at), `$statusOptions`, `$backendError`; xác nhận search fields, role labels, status enum, per-page và lỗi list |
+| Khóa tài khoản | PATCH `admin.users.lock` `/admin/users/{user}/lock` | Không có field; id route | Redirect + flash success/error; backend xác nhận không thể tự khóa admin hiện tại/role nào, account state transition, authorization, validation và audit |
+| Mở khóa tài khoản | PATCH `admin.users.unlock` `/admin/users/{user}/unlock` | Không có field; id route | Redirect + flash success/error; xác nhận quyền, điều kiện mở khóa, state transition và audit |
+
+Reference: `ui-admin-reference.zip`, `resources/views/admin/users/index.blade.php`; dùng `.badge`/class Admin của shell TV1. Flash feedback dùng session do server trả về qua `layouts.admin`; không tạo success giả bằng JS.

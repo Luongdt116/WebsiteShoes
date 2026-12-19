@@ -9,7 +9,7 @@ Cập nhật sau mỗi buổi làm hoặc lần bàn giao. Điền tên/ngày kh
 | TV2 | Catalog listing giày/phụ kiện và filters | phase-02-storefront | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận handoff `layouts.app`, `<x-product-card>`, `<x-pagination>` từ TV1 |
 | TV3 | Product detail, size chart, public reviews, chatbot | phase-02/06 | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận điểm chờ `@includeIf('chatbot.partials._widget')` và `#sizeGuideModal` từ TV1 |
 | TV4 | Customer account/cart/checkout/orders; Admin orders/reviews | phase-03/04 | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận handoff `layouts.app`, `layouts.admin`, `layouts.admin-guest`, `<x-badge>`, `<x-modal>` |
-| TV5 | Admin dashboard/catalog/inventory/size charts/users | phase-05-admin | TV5 | — | Đang làm | 40% | Dashboard, Products/stock và Categories views đã tạo; backend route/data chưa đăng ký, chi tiết trong README phase 05 và ROUTE_DATA_CONTRACT.md |
+| TV5 | Admin dashboard/catalog/inventory/size charts/users | phase-05-admin | TV5 | — | Chờ review | 100% | Đã bàn giao Dashboard, Products/stock, Categories, Size charts, Users views; backend routes/data và TV1/TV4 component/contract cần chốt, xem README phase 05 và ROUTE_DATA_CONTRACT.md |
 
 Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn tất.
 
@@ -20,7 +20,7 @@ Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn 
 | 02 Storefront | TV2, TV3 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff nền tảng từ Phase 01 |
 | 03 Cart/Checkout/Account | TV4 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff nền tảng từ Phase 01 |
 | 04 Orders/Reviews | TV4 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff nền tảng từ Phase 01 |
-| 05 Admin | TV5 | Đang làm | 30% | Dashboard + Products/stock + Categories + Size charts views; chờ backend route/data và TV1/TV4 contract; categories/size-charts/users còn lại |
+| 05 Admin | TV4, TV5 | Đang làm | 70% | TV5 đã xong UI dashboard/catalog/categories/stock/size charts/users; TV4 còn orders/reviews; chờ backend contract và TV1 shared component confirmation |
 | 06 Chatbot | TV3 | Chưa bắt đầu | 0% | Đã đặt sẵn `@includeIf` ở trang chủ |
 | 07 Acceptance | Cả nhóm | Chưa bắt đầu | 0% | Chưa có |
 
@@ -62,3 +62,8 @@ Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn 
 - **Handoff cho TV1 & TV3:**
   - **TV1:** Xác nhận tên prop/variant của `x-product-card` và `x-pagination` theo `component-guide.md`, báo nếu cần bổ sung prop/class nào cho listing.
   - **TV3:** Đã giữ điểm nhúng widget/script chatbot ở trang giày như mẫu; cần phối hợp kiểm tra vị trí hiển thị của widget trên desktop/mobile để không che filter hoặc card sản phẩm.
+
+### TV5 — Users (Phase 05)
+- **Trạng thái:** UI TV5 chờ review; backend route/data chưa đăng ký.
+- **File bàn giao:** `resources/views/admin/users/index.blade.php`; cập nhật `ROUTE_DATA_CONTRACT.md`, README phase 05.
+- **Handoff:** TV1 xác nhận `.badge`/shared form-table component; TV4 xác nhận dashboard/order status-data contract. Khóa/mở khóa chờ backend xác nhận route, middleware, method và state transition.
