@@ -167,3 +167,17 @@ Order list hiển thị trong GET `account` `/account` sau auth. Route registry 
 |---|---|---|---|
 | Danh sách trong Account | GET `account` `/account` | `page` nếu danh sách phân trang | `$orders` paginator: id, order_code, created_at, items snapshot (`product_name_snapshot`, `size_snapshot`, `quantity`), payment_method_label, status_label, status_class, total_amount, can_cancel; user-scoped query, empty/error state |
 | Hủy đơn | POST `orders.cancel` `/orders/{order}/cancel` | id route, không field | Redirect account + session success/errors; backend xác nhận điều kiện hủy, ownership, transition, locking/transaction và validation. Button chỉ render khi can_cancel và route tồn tại |
+
+
+## TV4 — Cart guest/customer UI
+
+Cart routes chưa đăng ký trong `routes/web.php`. Guest identity/cookie token và merge khi login do backend quản lý; không có JS tự tính giá/tồn/tổng.
+
+| Trang/hoạt động | Method + route dự kiến | Input | Output / validation cần backend xác nhận |
+|---|---|---|---|
+| Giỏ hàng | GET `cart.index` `/cart` | guest token từ cookie hoặc authenticated user | `$cart.items` list (`id`, `product_id`, `product_name`, `image_url`, `variant_label`, `unit_price`, `stock_quantity`, `quantity`, `subtotal`), `$cart.total_amount`; xác nhận unavailable product/variant presentation và validation/error behavior |
+| Cập nhật số lượng | PATCH `cart.update` `/cart/items/{item}` | `quantity` integer >= 1 | Redirect `/cart` + flash/errors; server validates available stock and returns refreshed authoritative totals/subtotal/cart count. Guest cookie preserved |
+| Xóa item | DELETE `cart.remove` `/cart/items/{item}` | id route | Redirect `/cart` + flash/errors; server revalidates ownership/cart token and returns refreshed cart |
+| Tiến hành checkout | GET `checkout` `/checkout` (auth route) hoặc account login redirect for guest | no form input from cart page | Cart is revalidated by backend at checkout; server returns current price/stock |
+
+Reference: `ui-user-reference.zip`, `cart/index.blade.php` and `cart/partials/_item-row.blade.php`; this implementation uses regular CSRF forms/full server response instead of the reference JS that derived totals client-side, preserving authoritative backend prices and stock.
