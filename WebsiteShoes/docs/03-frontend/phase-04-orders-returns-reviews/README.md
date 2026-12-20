@@ -13,9 +13,9 @@ Order hiển thị snapshot tên/size/giá. Không tự suy diễn quyền, tr�
 
 ## Snapshot bàn giao phase
 - Trạng thái: Đang làm
-- Tiến độ: 15%
-- Hoàn tất / file chính: Admin orders list/detail UI tại `resources/views/admin/orders/{index,show}.blade.php`; route/data contract bổ sung trong `ROUTE_DATA_CONTRACT.md`
+- Tiến độ: 25%
+- Hoàn tất / file chính: Admin orders list/detail tại `resources/views/admin/orders/{index,show}.blade.php`; admin review moderation tại `resources/views/admin/reviews/index.blade.php`; route/data contract bổ sung trong `ROUTE_DATA_CONTRACT.md`
 - Quyết định UI/data: Order list/detail dùng `layouts.admin`; tổng tiền, labels/classes trạng thái, quyền thao tác và allowed transitions lấy từ server. Action chỉ hiện khi route tồn tại và backend cho phép; flash feedback server-side.
-- Blocker/route-data còn thiếu: `routes/web.php` hiện chỉ đăng ký `/`; backend cần xác nhận admin order list/show/status/cancel/payment routes, middleware, fields và validation trong `ROUTE_DATA_CONTRACT.md`. Customer orders và reviews chưa triển khai.
-- Bằng chứng đối chiếu mẫu: Đối chiếu `admin/orders/index.blade.php` và `show.blade.php` trong `ui-admin-reference.zip`; dùng shell/style TV1, không dùng theme ZIP.
-- Bước tiếp theo / TV nhận handoff: Backend xác nhận order contract; TV4 tiếp tục customer orders và review moderation; TV1 xác nhận badge Admin và TV4 chốt dashboard/orders status-data contract.
+- Blocker/route-data còn thiếu: `routes/web.php` hiện chỉ đăng ký `/`; backend cần xác nhận admin order list/show/status/cancel/payment routes, middleware, fields và validation trong `ROUTE_DATA_CONTRACT.md`. Customer order/account flows chưa triển khai; routes Admin Orders/Reviews và backend data/validation chưa có.
+- Bằng chứng đối chiếu mẫu: Đối chiếu `admin/orders/{index,show}.blade.php` và `admin/reviews/index.blade.php` trong `ui-admin-reference.zip`; dùng shell/style TV1, không dùng theme ZIP.
+- Bước tiếp theo / TV nhận handoff: Backend xác nhận order contract; TV4 tiếp tục customer account/order flows và backend integration; TV1 xác nhận badge Admin; backend chốt Orders/Reviews route-data contract.

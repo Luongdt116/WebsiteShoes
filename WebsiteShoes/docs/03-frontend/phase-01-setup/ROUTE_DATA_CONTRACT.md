@@ -120,3 +120,16 @@ Các route hiện chưa được đăng ký trong `routes/web.php`. Middleware d
 | Cập nhật thanh toán | PATCH `admin.orders.payment` `/admin/orders/{order}/payment` | `payment_status` từ options server | Redirect + flash/errors; backend xác nhận trạng thái hợp lệ, quyền và validation |
 
 Reference: `ui-admin-reference.zip`, `admin/orders/{index,show}.blade.php`; giữ list/detail, status badges dùng class `.badge` của shell TV1. Các action chỉ render khi route tồn tại và backend truyền cờ cho phép.
+
+
+## TV4 — Admin Reviews (UI moderation bàn giao theo yêu cầu tiếp tục chức năng)
+
+Routes chưa được đăng ký trong `routes/web.php`. Middleware dự kiến: `auth`, `not.locked`, `role:admin`. Status labels/classes và flags hành động là data server trả, không tự suy diễn trong Blade.
+
+| Trang/hoạt động | Method + route dự kiến | Input | Output / validation cần backend xác nhận |
+|---|---|---|---|
+| Danh sách/lọc | GET `admin.reviews.index` `/admin/reviews` | `q`, `status`, `rating`, `page` | `$reviews` paginator (id, product.name, user.name, rating, content, order.order_code, status_label, status_class, can_approve, can_reject), `$statusOptions`, `$ratingOptions`, `$backendError`; xác nhận filter keys và pagination |
+| Duyệt | PATCH `admin.reviews.approve` `/admin/reviews/{review}/approve` | id route | Redirect + flash/errors; backend xác nhận pending-only, role/policy, duplicate action và validation |
+| Từ chối | PATCH `admin.reviews.reject` `/admin/reviews/{review}/reject` | id route | Redirect + flash/errors; xác nhận status transition/soft delete, lý do có bắt buộc không, role/policy và validation |
+
+Reference: `ui-admin-reference.zip`, `resources/views/admin/reviews/index.blade.php`; UI giữ filter/list/actions, badge dùng class Admin `.badge`; feedback lấy từ session server.
