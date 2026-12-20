@@ -157,3 +157,13 @@ Auth routes hiện chưa có trong `routes/web.php`. Form guest dùng `POST` và
 | Đăng ký | POST `register` `/register`; middleware guest | `full_name`, `email`, `password` | Tạo account rồi redirect/login theo policy + session errors; xác nhận required/length name, email unique/format, password min/complexity, verification và lock defaults |
 
 Reference: `ui-user-reference.zip`, `account/partials/_auth-forms.blade.php`; guest login/register switches ở client, cả hai form vẫn hiện khi JS tắt. Không thêm forgot-password/link khi chưa có route thật.
+
+
+## TV4 — Customer Orders list/cancel
+
+Order list hiển thị trong GET `account` `/account` sau auth. Route registry hiện chưa có `account` hoặc cancel. Middleware `auth`; quyền hủy, trạng thái/label, payment label và tổng tiền là data server, không tự tính trong view.
+
+| Trang/hoạt động | Method + route dự kiến | Input | Output / validation cần backend xác nhận |
+|---|---|---|---|
+| Danh sách trong Account | GET `account` `/account` | `page` nếu danh sách phân trang | `$orders` paginator: id, order_code, created_at, items snapshot (`product_name_snapshot`, `size_snapshot`, `quantity`), payment_method_label, status_label, status_class, total_amount, can_cancel; user-scoped query, empty/error state |
+| Hủy đơn | POST `orders.cancel` `/orders/{order}/cancel` | id route, không field | Redirect account + session success/errors; backend xác nhận điều kiện hủy, ownership, transition, locking/transaction và validation. Button chỉ render khi can_cancel và route tồn tại |

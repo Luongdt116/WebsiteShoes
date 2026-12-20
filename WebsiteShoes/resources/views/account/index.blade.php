@@ -32,6 +32,7 @@
             </form>
         </section>
     </div>
+    @include('account.partials._orders', ['orders' => $orders ?? collect()])
 </div>
 @else
     @include('account.partials._auth-forms')

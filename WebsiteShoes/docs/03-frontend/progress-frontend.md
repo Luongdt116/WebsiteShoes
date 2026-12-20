@@ -8,7 +8,7 @@ Cập nhật sau mỗi buổi làm hoặc lần bàn giao. Điền tên/ngày kh
 | TV1 | Shared layouts/components, tokens, home/about/contact, integration | phase-01-setup | TV1 | — | Chờ review | 90% | Còn các gap UI/contract được liệt kê trong README Phase 01; chờ backend đăng ký route/data |
 | TV2 | Catalog listing giày/phụ kiện và filters | phase-02-storefront | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận handoff `layouts.app`, `<x-product-card>`, `<x-pagination>` từ TV1 |
 | TV3 | Product detail, size chart, public reviews, chatbot | phase-02/06 | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận điểm chờ `@includeIf('chatbot.partials._widget')` và `#sizeGuideModal` từ TV1 |
-| TV4 | Customer account/cart/checkout/orders; Admin orders/reviews | phase-03/04 | TV4 | — | Đang làm | 35% | Account profile/password và guest login/register UI cùng Admin Orders/Reviews UI đã có; customer orders/cart/checkout và backend contracts còn lại |
+| TV4 | Customer account/cart/checkout/orders; Admin orders/reviews | phase-03/04 | TV4 | — | Đang làm | 45% | Account profile/password, guest login/register, customer order list và Admin Orders/Reviews UI đã có; cart/checkout và backend contracts còn lại |
 | TV5 | Admin dashboard/catalog/inventory/size charts/users | phase-05-admin | TV5 | — | Chờ review | 100% | Đã bàn giao Dashboard, Products/stock, Categories, Size charts, Users views; backend routes/data và TV1/TV4 component/contract cần chốt, xem README phase 05 và ROUTE_DATA_CONTRACT.md |
 
 Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn tất.
@@ -18,7 +18,7 @@ Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn 
 |---|---|---|---:|---|
 | 01 Setup | TV1 | Chờ review | 90% | Còn gap UI/contract ở README Phase 01; chờ backend đăng ký route/data |
 | 02 Storefront | TV2, TV3 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff nền tảng từ Phase 01 |
-| 03 Cart/Checkout/Account | TV4 | Đang làm | 25% | Account profile/password và guest login/register UI; customer order list, cart/checkout và backend routes/data còn lại |
+| 03 Cart/Checkout/Account | TV4 | Đang làm | 35% | Account profile/password/auth và customer order list/cancel UI; cart/checkout, backend routes/data còn lại |
 | 04 Orders/Reviews | TV4 | Đang làm | 25% | Admin Orders/Reviews list UI; customer account/order flows, backend routes/data còn lại |
 | 05 Admin | TV4, TV5 | Chờ review | 100% UI | Dashboard/catalog/categories/stock/size charts/users và Orders/Reviews screens đã có; routes/backend integration, review và acceptance còn chờ |
 | 06 Chatbot | TV3 | Chưa bắt đầu | 0% | Đã đặt sẵn `@includeIf` ở trang chủ |
@@ -87,3 +87,8 @@ Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn 
 - **Trạng thái:** UI chờ review; login/register backend routes chưa đăng ký.
 - **File bàn giao:** `resources/views/account/partials/_auth-forms.blade.php`, tích hợp tại `resources/views/account/index.blade.php`; contract trong `ROUTE_DATA_CONTRACT.md`.
 - **Handoff:** Backend xác nhận auth middleware, input/validation, throttling và redirect/locked-account policy.
+
+### TV4 — Customer Orders list/cancel
+- **Trạng thái:** UI chờ review; account/order routes chưa đăng ký.
+- **File bàn giao:** `resources/views/account/partials/_orders.blade.php`, tích hợp `account/index.blade.php`; contract trong `ROUTE_DATA_CONTRACT.md`.
+- **Handoff:** Backend xác nhận user-scoped order data, cancellation eligibility/transition, route method và flash feedback.

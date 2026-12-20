@@ -11,9 +11,9 @@ Giỏ Guest dùng cookie token và backend merge sau login. Giá/tổng, tồn k
 
 ## Snapshot bàn giao phase
 - Trạng thái: Đang làm
-- Tiến độ: 25%
-- Hoàn tất / file chính: Account profile/password và guest auth forms tại `resources/views/account/index.blade.php`, `account/partials/_auth-forms.blade.php`; contract route/input/validation trong `ROUTE_DATA_CONTRACT.md`
-- Quyết định UI/data: Account dùng `layouts.app` và form tokens/classes TV1. Profile/password forms có CSRF, server validation/flash, email readonly; auth guest có login/register tabs và CSRF. Mọi form bị disable nếu route chưa đăng ký; không thêm URL forgot-password. Customer order list, cart/checkout chưa triển khai.
-- Blocker/route-data còn thiếu: `routes/web.php` chỉ có `/`; backend cần đăng ký GET `/account`, PUT profile/password, POST `/login` và `/register`, middleware `auth`/`guest`, user fields và validation như contract.
-- Bằng chứng đối chiếu mẫu: Đối chiếu `ui-user-reference.zip` account profile/password fields, guest auth forms và thứ tự hai cards; dùng shell/class TV1, không nạp theme/CSS ZIP.
-- Bước tiếp theo / TV nhận handoff: Backend xác nhận account routes/validation; tiếp tục customer order list sau khi duyệt Account/Auth.
+- Tiến độ: 35%
+- Hoàn tất / file chính: Account profile/password và guest auth forms tại `resources/views/account/index.blade.php`, `account/partials/{_auth-forms,_orders}.blade.php`; contract route/input/validation trong `ROUTE_DATA_CONTRACT.md`
+- Quyết định UI/data: Account dùng `layouts.app` và form tokens/classes TV1. Profile/password forms có CSRF, server validation/flash, email readonly; auth guest có login/register tabs và CSRF. Mọi form bị disable nếu route chưa đăng ký; không thêm URL forgot-password. Customer order list đã có snapshot/status/total server và cancel chỉ hiện khi `can_cancel` + route thật; cart/checkout chưa triển khai.
+- Blocker/route-data còn thiếu: `routes/web.php` chỉ có `/`; backend cần đăng ký GET `/account` kèm order data, PUT profile/password, POST `/login`, `/register`, POST `/orders/{order}/cancel`, middleware `auth`/`guest`, user fields và validation như contract.
+- Bằng chứng đối chiếu mẫu: Đối chiếu `ui-user-reference.zip` account profile/password fields, guest auth forms, order-list partial và thứ tự hai cards; dùng shell/class TV1, không nạp theme/CSS ZIP.
+- Bước tiếp theo / TV nhận handoff: Backend xác nhận account routes/validation; tiếp tục cart sau khi duyệt Account/Auth/Orders.
