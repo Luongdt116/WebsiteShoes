@@ -133,3 +133,27 @@ Routes chưa được đăng ký trong `routes/web.php`. Middleware dự kiến:
 | Từ chối | PATCH `admin.reviews.reject` `/admin/reviews/{review}/reject` | id route | Redirect + flash/errors; xác nhận status transition/soft delete, lý do có bắt buộc không, role/policy và validation |
 
 Reference: `ui-admin-reference.zip`, `resources/views/admin/reviews/index.blade.php`; UI giữ filter/list/actions, badge dùng class Admin `.badge`; feedback lấy từ session server.
+
+
+## TV4 — Account profile/password (UI bàn giao theo yêu cầu tiếp tục chức năng)
+
+Route hiện chưa có trong `routes/web.php`. Page GET dự kiến `account` `/account`, middleware `auth`, dữ liệu `$user` từ session hiện tại. Form chỉ enabled khi route tương ứng tồn tại.
+
+| Form | Method + route dự kiến | Input | Output / validation cần xác nhận |
+|---|---|---|---|
+| Cập nhật hồ sơ | PUT `account.update` `/account` | `full_name`, `phone`, `default_address`; email readonly, không gửi | Redirect + session flash/errors; xác nhận tên required/length, phone format/nullable, address length; email không được cập nhật |
+| Đổi mật khẩu | PUT `account.password` `/account/password` | `current_password`, `password`, `password_confirmation` | Redirect + session flash/errors; current password xác thực, password min length/complexity và confirmed; xác nhận rate limit/password policy |
+
+Reference: `ui-user-reference.zip`, `resources/views/account/index.blade.php`, partials `_profile.blade.php` và `_password-form.blade.php`. Dùng `layouts.app`, `.small-container`, `.row`, `.col-2`, `.checkout-form`, `.form-group` từ TV1; success/errors lấy session server, không giả lập. Auth forms và order list thuộc chức năng riêng.
+
+
+## TV4 — Auth forms (giao diện Account guest)
+
+Auth routes hiện chưa có trong `routes/web.php`. Form guest dùng `POST` và CSRF; submit chỉ enabled khi named route tồn tại.
+
+| Form | Method + route dự kiến | Input | Output / validation cần backend xác nhận |
+|---|---|---|---|
+| Đăng nhập | POST `login` `/login`; middleware guest | `email`, `password` | Redirect intended/account + session errors; xác nhận email format, credentials, locked-user behavior, throttle và lỗi chung |
+| Đăng ký | POST `register` `/register`; middleware guest | `full_name`, `email`, `password` | Tạo account rồi redirect/login theo policy + session errors; xác nhận required/length name, email unique/format, password min/complexity, verification và lock defaults |
+
+Reference: `ui-user-reference.zip`, `account/partials/_auth-forms.blade.php`; guest login/register switches ở client, cả hai form vẫn hiện khi JS tắt. Không thêm forgot-password/link khi chưa có route thật.
