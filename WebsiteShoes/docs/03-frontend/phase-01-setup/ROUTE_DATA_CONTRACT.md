@@ -206,3 +206,15 @@ Routes chưa đăng ký trong `routes/web.php`. Detail UI chưa bao gồm public
 | Size guide | GET `categories.size-chart` `/categories/{key}/size-chart` invoked by shared `openSizeGuide(url)` | category size_chart_key | Server-rendered HTML for global `sizeGuideModal`; loading/error behavior currently supplied by TV1 helper; confirm content type/escaping and missing chart behavior |
 
 Reference: `ui-user-reference.zip`, product `show`, `_gallery`, `_info`, `_size-selector`, `_related`. Gallery alt/URLs and variant availability/stock labels are server fields; JS only switches selected gallery image/selected option display and never calculates prices or inventory.
+
+
+## TV3 — Public product reviews UI
+
+Reviews UI gắn trong Product detail. Backend phải chỉ trả approved rows cho public list/summary; guest login status, submit eligibility và pending result do server quyết định.
+
+| Trang/hoạt động | Method + route dự kiến | Input | Output / validation cần backend xác nhận |
+|---|---|---|---|
+| Lọc/danh sách review | GET `products.show` `/products/{product}?rating={1..5}` (hoặc xác nhận dùng named `products.reviews`) | product id, query `rating` | `$approvedReviews` paginator chỉ approved; `$ratingAverage`, `$reviewCount`, `$ratingCounts`, `$ratingOptions`; xác nhận query key, approved-only filtering/count semantics/page size |
+| Gửi review | POST `reviews.store` `/reviews` | `product_id`, `rating` integer 1–5, `comment` | Redirect product detail + validation/errors; `$reviewFeedback` pending/success từ server; backend xác nhận login, verified purchase/eligibility, duplicate review, length/rating rules và pending moderation. `canSubmitReview` và `reviewMessage` server-provided |
+
+Reference: `ui-user-reference.zip`, product partials `_reviews`, `_review-list`, `_review-form`. View không tự tính eligibility hoặc giả success; chỉ render list review được server xác nhận approved.

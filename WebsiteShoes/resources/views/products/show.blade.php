@@ -6,6 +6,7 @@
         @include('products.partials._gallery',['product'=>$product])
         @include('products.partials._info',['product'=>$product,'variants'=>$variants ?? collect(),'canAddToCart'=>$canAddToCart ?? false])
     </div>
+    @include('products.partials._reviews',['product'=>$product])
     @include('products.partials._related',['relatedProducts'=>$relatedProducts ?? collect()])
 </div>
 @endsection
