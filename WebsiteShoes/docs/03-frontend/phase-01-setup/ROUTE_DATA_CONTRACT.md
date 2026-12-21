@@ -181,3 +181,15 @@ Cart routes chưa đăng ký trong `routes/web.php`. Guest identity/cookie token
 | Tiến hành checkout | GET `checkout` `/checkout` (auth route) hoặc account login redirect for guest | no form input from cart page | Cart is revalidated by backend at checkout; server returns current price/stock |
 
 Reference: `ui-user-reference.zip`, `cart/index.blade.php` and `cart/partials/_item-row.blade.php`; this implementation uses regular CSRF forms/full server response instead of the reference JS that derived totals client-side, preserving authoritative backend prices and stock.
+
+
+## TV4 — Checkout UI
+
+Checkout routes chưa đăng ký. Page cần auth; guest được đưa sang `account` với `redirect=checkout` khi route account tồn tại. Không tạo order-success/QR-history page.
+
+| Trang/form | Method + route dự kiến | Input | Output / validation cần backend xác nhận |
+|---|---|---|---|
+| Checkout page | GET `checkout` `/checkout` | user từ session, server cart | `$user`, `$cart.items` server snapshot/name/variant/quantity/subtotal, `$cart.total_amount`, `$paymentMethods`; xác nhận empty cart và unavailable item handling |
+| Tạo đơn | POST `checkout.store` `/checkout` | `recipient_name`, `recipient_phone`, `shipping_address`, `note`, `payment_method` | COD: tạo order rồi redirect Account theo policy. Bank transfer: same checkout view nhận `$qrPayment` gồm order_code, amount, image_url/transfer_note từ backend; xác nhận payment method enum, address/phone/note validation, idempotency, cart ownership, price/stock revalidation, transaction và failure errors. View không tính tổng/QR/payment state |
+
+Reference: `ui-user-reference.zip`, `checkout/index.blade.php` và partial shipping/summary/payment/VietQR. Checkout uses server POST and session feedback; QR chỉ render khi backend trả dữ liệu.
