@@ -62,6 +62,7 @@
             @endif
         @endif
     </div>
+    @includeIf('chatbot.partials._widget',['mode'=>'recommend'])
 @endsection
 
 @push('scripts')

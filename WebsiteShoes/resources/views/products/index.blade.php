@@ -68,5 +68,4 @@
 
 @push('scripts')
     <script src="{{ asset('js/catalog.js') }}"></script>
-    <script src="{{ asset('js/chatbot.js') }}"></script>
 @endpush

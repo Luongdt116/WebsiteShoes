@@ -10,10 +10,10 @@ TV3 sở hữu widget/partial và script; TV1 nhúng widget vào layout, TV2 cun
 Backend tra size và tồn kho trước khi gọi AI, trả cards thật. Render text qua Blade escaping/textContent; không dùng innerHTML với response AI, không hiển thị giá/ảnh do AI viết, không lưu history Guest hoặc product-size mode.
 
 ## Snapshot bàn giao phase
-- Trạng thái: Chưa bắt đầu
-- Tiến độ: 0%
-- Hoàn tất / file chính: Chưa có
-- Quyết định UI/data: Theo prompt phase và FE_REFERENCE_AND_WORKFLOW.md
-- Blocker/route-data còn thiếu: Chưa rà soát
-- Bằng chứng đối chiếu mẫu: Chưa có
-- Bước tiếp theo / TV nhận handoff: Chưa phân công
+- Trạng thái: Chờ review
+- Tiến độ: 100% UI
+- Hoàn tất / file chính: `resources/views/chatbot/partials/{_widget,_form-recommend,_form-size}.blade.php`; widget tích hợp tại home, products listing, accessories listing và product detail (mode size).
+- Quyết định UI/data: Inline page-only styles/scripts được push bởi widget partial; không sửa shared app.css/app.js/layout. Recommend/size dùng POST, history chỉ authenticated recommend. AI text render textContent; cards tạo DOM từ fields server, HTTP(S) URL; backend trả thật. Không lưu history guest/product-size.
+- Blocker/route-data còn thiếu: chatbot recommend/history routes chưa có trong `routes/web.php`; backend cần xác nhận JSON fields, validation/rate limits, product lookup/stock/size and max-10 history trong `ROUTE_DATA_CONTRACT.md`. TV1 cần xác nhận widget global placement/size modal helper; TV2 xác nhận catalog placement/link.
+- Bằng chứng đối chiếu mẫu: Đối chiếu widget/forms/script/CSS trong `ui-user-reference.zip`; giữ launcher/panel/backdrop/transcript/inputs; thay JSON HTML/innerHTML mẫu bằng textContent/DOM nodes an toàn theo prompt.
+- Bước tiếp theo / TV nhận handoff: TV1 xác nhận vị trí nhúng; TV2 xác nhận listing tích hợp; backend đăng ký chatbot routes/data; sau đó acceptance.

@@ -1,0 +1,7 @@
+<form id="chatRecommendForm">
+    <input type="hidden" name="mode" value="recommend">
+    <div class="chat-form-row"><div class="chat-form-group" style="flex:2"><label for="chat-need">Nhu cầu sử dụng</label><select id="chat-need" name="need_type" required><option value="Thời trang hàng ngày">Thời trang hàng ngày</option><option value="Tập gym / Calisthenics">Tập gym / Calisthenics</option><option value="Chạy bộ / Thể thao">Chạy bộ / Thể thao</option></select></div><div class="chat-form-group" style="flex:1"><label for="chat-gender">Giới tính</label><select id="chat-gender" name="gender"><option value="">Tất cả</option><option value="male">Nam</option><option value="female">Nữ</option><option value="unisex">Unisex</option></select></div></div>
+    <div class="chat-form-row"><div class="chat-form-group" style="flex:1"><label for="chat-foot-length">Chiều dài chân (cm)</label><input id="chat-foot-length" type="number" name="foot_length_cm" step="0.1" required></div></div>
+    <div class="chat-form-row"><div class="chat-form-group" style="flex:1"><label for="chat-price-min">Giá từ (₫)</label><input id="chat-price-min" type="number" name="price_min" min="0" step="10000"></div><div class="chat-form-group" style="flex:1"><label for="chat-price-max">Giá đến (₫)</label><input id="chat-price-max" type="number" name="price_max" min="0" step="10000"></div></div>
+    <button class="btn chat-send" type="submit" @disabled(!($enabled ?? false))>Gửi yêu cầu</button>
+</form>

@@ -18,7 +18,7 @@ Các route lấy từ ý tưởng v4 và ZIP tham khảo; chưa có trong dự �
 | Chi tiết | GET /products/{id} products.show | product, images, variants/stock, related, reviews summary |
 | Reviews | GET /products/{id}/reviews products.reviews; POST /reviews reviews.store | approved list, filter/pagination; server errors/eligibility |
 | Bảng size | GET /categories/{key}/size-chart categories.size-chart | HTML bảng size cho modal |
-| Chatbot | POST /chatbot/recommend chatbot.recommend; GET /chatbot/history chatbot.history | mode, fields, product cards/history HTML hoặc JSON |
+| Chatbot | POST /chatbot/recommend chatbot.recommend; GET /chatbot/history chatbot.history | mode, request fields và response JSON có message/products thật; history JSON tối đa 10 lượt chỉ user đăng nhập ở recommend mode |
 
 Giày lọc giá/discount/gender/size; phụ kiện lọc giá/discount/category. Mặc định ưu tiên sold_count. Query parameter và AJAX response shape cần backend xác nhận.
 
