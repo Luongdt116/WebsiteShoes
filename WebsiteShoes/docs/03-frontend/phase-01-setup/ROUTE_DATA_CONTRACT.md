@@ -193,3 +193,16 @@ Checkout routes chưa đăng ký. Page cần auth; guest được đưa sang `ac
 | Tạo đơn | POST `checkout.store` `/checkout` | `recipient_name`, `recipient_phone`, `shipping_address`, `note`, `payment_method` | COD: tạo order rồi redirect Account theo policy. Bank transfer: same checkout view nhận `$qrPayment` gồm order_code, amount, image_url/transfer_note từ backend; xác nhận payment method enum, address/phone/note validation, idempotency, cart ownership, price/stock revalidation, transaction và failure errors. View không tính tổng/QR/payment state |
 
 Reference: `ui-user-reference.zip`, `checkout/index.blade.php` và partial shipping/summary/payment/VietQR. Checkout uses server POST and session feedback; QR chỉ render khi backend trả dữ liệu.
+
+
+## TV3 — Product detail (UI gallery/info/related)
+
+Routes chưa đăng ký trong `routes/web.php`. Detail UI chưa bao gồm public review/chatbot vì đây là chức năng tiếp theo riêng.
+
+| Trang/hoạt động | Method + route dự kiến | Input | Output / validation cần backend xác nhận |
+|---|---|---|---|
+| Chi tiết sản phẩm | GET `products.show` `/products/{product}` | id route | `$product`: id, name, sku, description, base_price, sale_price, rating_avg, review_count, category.name/size_chart_key, images `{url,alt}`; `$variants` `{id,size_label,size,stock_quantity,stock_label,is_available,can_add_to_cart}`; `$selectedVariant`, `$canAddToCart`, `$relatedProducts`, `$backendError`; confirm not-found and archived/out-of-stock display |
+| Thêm giỏ hàng | POST `cart.add` `/cart/add` | `product_id`, `variant_id`, `quantity` integer >= 1 | Redirect cart + session errors; backend checks ownership/guest cookie, variant/product availability and stock, price and subtotal. Any add confirmation must come from server flash |
+| Size guide | GET `categories.size-chart` `/categories/{key}/size-chart` invoked by shared `openSizeGuide(url)` | category size_chart_key | Server-rendered HTML for global `sizeGuideModal`; loading/error behavior currently supplied by TV1 helper; confirm content type/escaping and missing chart behavior |
+
+Reference: `ui-user-reference.zip`, product `show`, `_gallery`, `_info`, `_size-selector`, `_related`. Gallery alt/URLs and variant availability/stock labels are server fields; JS only switches selected gallery image/selected option display and never calculates prices or inventory.

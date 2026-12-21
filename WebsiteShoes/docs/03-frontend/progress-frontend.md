@@ -7,7 +7,7 @@ Cập nhật sau mỗi buổi làm hoặc lần bàn giao. Điền tên/ngày kh
 |---|---|---|---|---|---|---:|---|
 | TV1 | Shared layouts/components, tokens, home/about/contact, integration | phase-01-setup | TV1 | — | Chờ review | 90% | Còn các gap UI/contract được liệt kê trong README Phase 01; chờ backend đăng ký route/data |
 | TV2 | Catalog listing giày/phụ kiện và filters | phase-02-storefront | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận handoff `layouts.app`, `<x-product-card>`, `<x-pagination>` từ TV1 |
-| TV3 | Product detail, size chart, public reviews, chatbot | phase-02/06 | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận điểm chờ `@includeIf('chatbot.partials._widget')` và `#sizeGuideModal` từ TV1 |
+| TV3 | Product detail, size chart, public reviews, chatbot | phase-02/06 | TV3 | — | Đang làm | 15% | Product detail/gallery/info/related UI đã có; size chart public, review và chatbot cùng backend routes/data còn lại |
 | TV4 | Customer account/cart/checkout/orders; Admin orders/reviews | phase-03/04 | TV4 | — | Đang làm | 65% | Account/auth/orders, Cart và Checkout UI đã có; backend routes/data integration và acceptance còn lại |
 | TV5 | Admin dashboard/catalog/inventory/size charts/users | phase-05-admin | TV5 | — | Chờ review | 100% | Đã bàn giao Dashboard, Products/stock, Categories, Size charts, Users views; backend routes/data và TV1/TV4 component/contract cần chốt, xem README phase 05 và ROUTE_DATA_CONTRACT.md |
 
@@ -17,7 +17,7 @@ Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn 
 | Phase | TV phụ trách | Trạng thái | Tiến độ | Handoff/blocker |
 |---|---|---|---:|---|
 | 01 Setup | TV1 | Chờ review | 90% | Còn gap UI/contract ở README Phase 01; chờ backend đăng ký route/data |
-| 02 Storefront | TV2, TV3 | Chưa bắt đầu | 0% | Sẵn sàng nhận handoff nền tảng từ Phase 01 |
+| 02 Storefront | TV2, TV3 | Đang làm | 15% | Product detail UI; listing/filters, public size chart/reviews, route/data contracts còn lại |
 | 03 Cart/Checkout/Account | TV4 | Đang làm | 55% | Account/auth/orders, Cart và Checkout UI; backend routes/data integration và acceptance còn lại |
 | 04 Orders/Reviews | TV4 | Đang làm | 25% | Admin Orders/Reviews list UI; customer account/order flows, backend routes/data còn lại |
 | 05 Admin | TV4, TV5 | Chờ review | 100% UI | Dashboard/catalog/categories/stock/size charts/users và Orders/Reviews screens đã có; routes/backend integration, review và acceptance còn chờ |
@@ -102,3 +102,8 @@ Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn 
 - **Trạng thái:** UI chờ review; checkout routes/backend chưa đăng ký.
 - **File bàn giao:** `resources/views/checkout/{index.blade.php,partials/*}`; contract trong `ROUTE_DATA_CONTRACT.md`.
 - **Handoff:** Backend xác nhận address/payment validation, order create response, server totals/stock, COD redirect và VietQR data; no success/QR-history page.
+
+### TV3 — Product detail
+- **Trạng thái:** UI chờ review; detail/cart/size-guide routes chưa đăng ký.
+- **File bàn giao:** `resources/views/products/show.blade.php`, `products/partials/_{gallery,info,related}.blade.php`; contract trong `ROUTE_DATA_CONTRACT.md`.
+- **Handoff:** TV1 xác nhận shared size modal; TV2 chốt catalog link/routes; backend trả image, variants/stock labels, cart eligibility và related product data. Public reviews/chatbot còn riêng.

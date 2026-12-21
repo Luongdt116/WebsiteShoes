@@ -12,10 +12,10 @@ Danh sách giày và phụ kiện, bộ lọc/tìm kiếm, chi tiết sản ph�
 Dùng route/data proposal trong phase-01-setup/ROUTE_DATA_CONTRACT.md. Server trả dữ liệu/filter/pagination; Blade chỉ render. Không hard-code giá, stock, review hoặc chính sách.
 
 ## Snapshot bàn giao phase
-- Trạng thái: Chưa bắt đầu
-- Tiến độ: 0%
-- Hoàn tất / file chính: Chưa có
-- Quyết định UI/data: Theo prompt phase và FE_REFERENCE_AND_WORKFLOW.md
-- Blocker/route-data còn thiếu: Chưa rà soát
-- Bằng chứng đối chiếu mẫu: Chưa có
-- Bước tiếp theo / TV nhận handoff: Chưa phân công
+- Trạng thái: Đang làm
+- Tiến độ: 15%
+- Hoàn tất / file chính: Product detail/gallery/info/related tại `resources/views/products/show.blade.php`, `products/partials/_{gallery,info,related}.blade.php`; detail/cart/size chart contract trong `ROUTE_DATA_CONTRACT.md`
+- Quyết định UI/data: Detail dùng `layouts.app`, `.small-container/.row/.col-2`, `x-price-box`, `x-rating-stars`, `x-product-card`; gallery dùng JS riêng chỉ đổi ảnh. Variant availability, stock, price và cart eligibility là data server. Size guide dùng shared `openSizeGuide(url)`/`sizeGuideModal`. Public reviews và chatbot là chức năng riêng chưa làm.
+- Blocker/route-data còn thiếu: `routes/web.php` chỉ có `/`; backend cần `products.show`, `cart.add`, `categories.size-chart` và data shapes ghi trong contract. TV1 xác nhận size modal helper loading/error/API. TV2 xác nhận link listing-detail và catalog route names.
+- Bằng chứng đối chiếu mẫu: Đối chiếu `products/show.blade.php` và `_gallery`, `_info`, `_size-selector`, `_related` trong `ui-user-reference.zip`; giữ gallery/details/related layout, dùng TV1 shell/components thay CSS riêng ZIP.
+- Bước tiếp theo / TV nhận handoff: TV1 chốt modal helper/keyboard; TV2 xác nhận related catalog links; tiếp theo public reviews.
