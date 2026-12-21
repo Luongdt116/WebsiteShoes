@@ -6,10 +6,10 @@ Cập nhật sau mỗi buổi làm hoặc lần bàn giao. Điền tên/ngày kh
 | TV | Phạm vi sở hữu | Prompt | Người nhận | Nhánh/PR | Trạng thái | Tiến độ | Hoàn thành/blocker |
 |---|---|---|---|---|---|---:|---|
 | TV1 | Shared layouts/components, tokens, home/about/contact, integration | phase-01-setup | TV1 | — | Chờ review | 90% | Còn các gap UI/contract được liệt kê trong README Phase 01; chờ backend đăng ký route/data |
-| TV2 | Catalog listing giày/phụ kiện và filters | phase-02-storefront | Chưa phân | Chưa tạo | Chưa bắt đầu | 0% | Nhận handoff `layouts.app`, `<x-product-card>`, `<x-pagination>` từ TV1 |
+| TV2 | Catalog listing giày/phụ kiện và filters | phase-02-storefront | TV2 | — | Chờ review | 100% UI | Listing/filter GET/empty-error/pagination dùng TV1 components; chờ backend routes và data integration |
 | TV3 | Product detail, size chart, public reviews, chatbot | phase-02/06 | TV3 | — | Đang làm | 90% | Product detail, public review, chatbot và public size-guide partial đã có; route/backend integration và acceptance còn lại |
 | TV4 | Customer account/cart/checkout/orders; Admin orders/reviews | phase-03/04 | TV4 | — | Đang làm | 65% | Account/auth/orders, Cart và Checkout UI đã có; backend routes/data integration và acceptance còn lại |
-| TV5 | Admin dashboard/catalog/inventory/size charts/users | phase-05-admin | TV5 | — | Chờ review | 100% | Đã bàn giao Dashboard, Products/stock, Categories, Size charts, Users views; backend routes/data và TV1/TV4 component/contract cần chốt, xem README phase 05 và ROUTE_DATA_CONTRACT.md |
+| TV5 | Admin dashboard/catalog/inventory/size charts/users | phase-05-admin | TV5 | — | Chờ review | 100% UI | Đã bàn giao login, Dashboard, Products/stock, Categories, Size charts, Users views; routes/data và TV1/TV4 contract cần chốt, xem README phase 05 và ROUTE_DATA_CONTRACT.md |
 
 Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn tất.
 
@@ -17,7 +17,7 @@ Trạng thái: Chưa bắt đầu, Đang làm, Chờ review, Bị chặn, Hoàn 
 | Phase | TV phụ trách | Trạng thái | Tiến độ | Handoff/blocker |
 |---|---|---|---:|---|
 | 01 Setup | TV1 | Chờ review | 90% | Còn gap UI/contract ở README Phase 01; chờ backend đăng ký route/data |
-| 02 Storefront | TV2, TV3 | Đang làm | 45% | TV3 detail/reviews/chatbot/size-guide partial; TV2 listing/filters and public size-chart route/backend acceptance remain |
+| 02 Storefront | TV2, TV3 | Đang làm | 55% | TV2 listing/filter UI và TV3 detail/reviews/chatbot/size-guide đã có; backend routes/data integration và acceptance còn lại |
 | 03 Cart/Checkout/Account | TV4 | Đang làm | 55% | Account/auth/orders, Cart và Checkout UI; backend routes/data integration và acceptance còn lại |
 | 04 Orders/Reviews | TV4 | Đang làm | 25% | Admin Orders/Reviews list UI; customer account/order flows, backend routes/data còn lại |
 | 05 Admin | TV4, TV5 | Chờ review | 100% UI | Dashboard/catalog/categories/stock/size charts/users và Orders/Reviews screens đã có; routes/backend integration, review và acceptance còn chờ |

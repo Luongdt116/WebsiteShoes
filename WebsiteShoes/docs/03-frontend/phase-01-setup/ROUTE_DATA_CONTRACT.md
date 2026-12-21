@@ -28,6 +28,10 @@ Account GET /account; auth POST /register,/login,/logout; profile PUT /account,/
 ## Admin proposal
 Prefix /admin: dashboard; products list/create/store/edit/update/stock; categories list/create/store/edit/update/destroy; size-charts list/create/store/edit/update/destroy; orders list/show/status/cancel/payment; reviews list/status; users list/lock/unlock. Admin requires auth/not.locked/role:admin per design proposal. Admin create/edit forms are separate pages.
 
+| Trang/form | Method + route name / URI dự kiến | Middleware | Input | Output / validation cần xác nhận |
+|---|---|---|---|---|
+| Admin login | GET `admin.login` `/admin/login`; POST `admin.login.store` `/admin/login` | `guest` cho GET/POST; sau xác thực chỉ chấp nhận user có role admin; policy user bị khóa do backend xác nhận | `email`, `password`; CSRF | POST redirect tới admin dashboard hoặc trả session validation errors. Backend xác nhận email format, credentials, throttle, locked/non-admin feedback và redirect policy. UI không giữ lại password; nút submit bị khóa khi POST route chưa đăng ký. |
+
 ## Core display fields
 Product id/category/sku/name/description/gender/base_price/sale_price/sold_count/rating_avg/review_count/images/variants. Variant id/size/variant_sku/stock_quantity. Cart/order totals server-computed. Order items use name/size/price snapshots. Review status pending/approved/rejected; only approved public. User schema proposal full_name/email/phone/default_address/role/is_locked, while Laravel skeleton currently has name/email/password; backend must confirm mapping.
 
@@ -40,10 +44,13 @@ Returns/refunds are not present in the WebsiteShoes schema/idea. Do not create t
 - Giày: `GET /products` (`products.index`)
 - Phụ kiện: `GET /accessories` (`accessories.index`)
 
+Hai route là trang storefront công khai, trả HTML Blade qua `layouts.app`; không cần auth. Nếu route name chưa đăng ký, form GET giữ URL hiện tại cho tới khi backend xác nhận route. Không có request AJAX từ catalog.
+
 ### Query keys (GET)
 - Dùng chung: `sort` (`default` | `price_asc` | `price_desc` | `sale`), `sale_only` (`1`), `page`
 - Riêng trang giày: `gender` (`male` | `female` | `unisex`), `size`
 - Riêng trang phụ kiện: `category`
+- Backend xác nhận validation: `sort` thuộc enum trên; `sale_only` chỉ nhận `1`; `page` là số nguyên từ 1; `gender` thuộc enum trên; `size` thuộc danh sách size hợp lệ/còn hàng do backend xác định; `category` phải là danh mục `accessory` tồn tại. Query sai được trả về cùng view qua `$validationErrors` hoặc theo quy tắc backend đã chốt.
 
 ### Options & dữ liệu cần từ Controller
 - `$products`: `LengthAwarePaginator` (hoặc collection khi preview) chứa item tương thích `<x-product-card :product="$product" variant="default" />`
@@ -51,6 +58,9 @@ Returns/refunds are not present in the WebsiteShoes schema/idea. Do not create t
 - `$sizes`: danh sách size còn hàng cho trang giày
 - `$categories`: danh sách loại phụ kiện cho trang phụ kiện
 - Tùy chọn thông báo/lỗi từ server: `$validationErrors`, `$backendError`
+- Product card cần sản phẩm có `id`, `name`, `base_price`, `sale_price`, `rating_avg`, và ảnh đầu theo `images[*].image_url` đã sắp xếp theo `sort_order`; pagination giữ query string hiện tại.
+
+Reference: UI User ZIP, `products/index.blade.php`, `products/partials/_filter-shoes.blade.php`, `accessories/index.blade.php`, `accessories/partials/_filter-accessories.blade.php`; dùng `.filter-bar`, `.row`, `.col-4` và shared product/pagination components theo TV1. Giá, rating, ảnh, options, filter state, kết quả và empty/error states đều đến từ server.
 
 ## TV5 — Products và tồn kho (giao diện đề xuất, backend chưa xác nhận)
 

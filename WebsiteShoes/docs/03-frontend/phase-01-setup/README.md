@@ -25,7 +25,7 @@ TV1 sở hữu layout, tokens, component, entry point và điều phối tích h
 - User/Customer: docs/03-frontend/phase-01-setup/ui-user-reference.zip.
 - Admin: docs/03-frontend/phase-01-setup/ui-admin-reference.zip.
 ## Gap sau rà soát UI User/Admin
-1. Thiếu trang resources/views/admin/auth/login.blade.php dù Admin sample có login screen.
+1. Admin login view đã được bổ sung tại `resources/views/admin/auth/login.blade.php`, dùng `layouts.admin-guest`; POST chỉ bật khi backend đăng ký `admin.login.store`.
 2. x-badge tạo class ui-badge nhưng Admin layout chỉ định nghĩa .badge và class trạng thái.
 3. x-modal storefront dùng modal-content/close-modal/closeModal; Admin layout dùng .mc/.x/openM/closeM.
 4. Contact form đang giả lập success bằng JS, chưa POST route/CSRF; cần route thật hoặc ghi blocker.
@@ -34,5 +34,5 @@ TV1 sở hữu layout, tokens, component, entry point và điều phối tích h
 
 ## Cập nhật TV2 — Catalog
 - **Đối chiếu mẫu tham khảo (`ui-user-reference.zip`):** Đã đối chiếu `resources/views/products/index.blade.php`, `resources/views/products/partials/_filter-shoes.blade.php` và `resources/views/accessories/index.blade.php`; giữ bố cục/nhịp lưới theo mẫu, không thêm search box hay section ngoài phạm vi.
-- **Chức năng đã dựng:** Listing giày và phụ kiện dùng `layouts.app`, `x-product-card` và phân trang giữ query; hỗ trợ trạng thái rỗng, lỗi validation/backend, loading và reset filter.
+- **Chức năng đã dựng:** Listing giày và phụ kiện dùng `layouts.app`, `x-product-card` và phân trang giữ query; hỗ trợ trạng thái rỗng, lỗi validation/backend và reset filter. Danh sách render từ response server, không cần trạng thái loading phía client.
 - **Ghi chú:** Chưa tự sửa route registry và chưa hard-code dữ liệu sản phẩm/giá/tồn kho/rating/category.
